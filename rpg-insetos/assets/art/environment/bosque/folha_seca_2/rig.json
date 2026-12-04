@@ -1,0 +1,32 @@
+{
+ "id": "folha_seca_2",
+ "size": [
+  1000,
+  640
+ ],
+ "origin": [
+  500.0,
+  320.0
+ ],
+ "ppu": 200.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    1000,
+    640
+   ],
+   "pivot": [
+    500.0,
+    320.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.25,
+   "translucency": 0.25
+  }
+ ],
+ "variants": {}
+}

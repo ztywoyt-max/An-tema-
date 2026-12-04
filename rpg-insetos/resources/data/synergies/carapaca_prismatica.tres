@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/data/abilities/combo_carapaca_prismatica.tres" id="1_rsu8m"]
+[ext_resource type="Script" path="res://scripts/data/synergy_data.gd" id="2_xw3kp"]
+
+[resource]
+script = ExtResource("2_xw3kp")
+id = &"carapaca_prismatica"
+nome = "Carapaça Prismática"
+descricao = "As escamas de Aurélia cobrem a carapaça de Tarumã e refletem luz sobre o grupo: escudo forte e Véu."
+especie_a = &"besouro"
+especie_b = &"borboleta"
+habilidade = ExtResource("1_rsu8m")

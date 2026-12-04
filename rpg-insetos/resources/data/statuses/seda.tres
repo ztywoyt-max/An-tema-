@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_spg17"]
+
+[resource]
+script = ExtResource("1_spg17")
+id = &"seda"
+nome = "Enredado em seda"
+descricao = "Fios pegajosos reduzem a agilidade."
+cor = Color(0.9098039, 0.89411765, 0.84705883, 1)
+modificadores = {
+"agilidade": 0.6
+}
+icone = "seda"
+tag = &"seda"

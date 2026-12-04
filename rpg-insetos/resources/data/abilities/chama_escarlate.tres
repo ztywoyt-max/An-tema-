@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_fxgtv"]
+[ext_resource type="Resource" path="res://resources/data/statuses/chamuscado.tres" id="2_52l6m"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_6arp2"]
+
+[sub_resource type="Resource" id="Resource_en0rn"]
+script = ExtResource("1_fxgtv")
+kind = 3
+status = ExtResource("2_52l6m")
+duration = 2
+
+[resource]
+script = ExtResource("3_6arp2")
+id = &"chama_escarlate"
+nome = "Chama Escarlate"
+descricao = "(Padrão Brasa) Escamas incandescentes: grande dano de luz e Chamuscado."
+damage_type = 4
+stat = 1
+power = 200.0
+posture_power = 20.0
+energy_cost = 16
+effects = Array[ExtResource("1_fxgtv")]([SubResource("Resource_en0rn")])
+reaches_air = true
+require_pattern = &"brasa"
+animation = &"cast"
+vfx = &"brasa"
+sfx = &"fogo"
+melee = false
+icon = "chama_escarlate"

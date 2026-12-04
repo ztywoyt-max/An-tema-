@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_cbf12"]
+[ext_resource type="Resource" path="res://resources/data/statuses/cegueira.tres" id="2_x8wkn"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_ss6rl"]
+
+[sub_resource type="Resource" id="Resource_3fpfg"]
+script = ExtResource("1_cbf12")
+kind = 3
+status = ExtResource("2_x8wkn")
+duration = 2
+chance = 0.9
+
+[resource]
+script = ExtResource("3_ss6rl")
+id = &"combo_farol_noturno"
+nome = "Farol Noturno"
+descricao = "(Prevista: Vaga-lume + Mariposa) Luz atrai e cega todos os inimigos."
+kind = 4
+target = 1
+damage_type = 4
+stat = 1
+power = 150.0
+effects = Array[ExtResource("1_cbf12")]([SubResource("Resource_3fpfg")])
+icon = "combo_farol_noturno"

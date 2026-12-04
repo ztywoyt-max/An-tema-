@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_yl7hg"]
+[ext_resource type="Resource" path="res://resources/data/statuses/regeneracao.tres" id="2_aq5dd"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_ijjqk"]
+
+[sub_resource type="Resource" id="Resource_16kel"]
+script = ExtResource("1_yl7hg")
+kind = 2
+value = 0.22
+
+[sub_resource type="Resource" id="Resource_2bf1w"]
+script = ExtResource("1_yl7hg")
+kind = 3
+status = ExtResource("2_aq5dd")
+duration = 2
+
+[resource]
+script = ExtResource("3_ijjqk")
+id = &"brisa_aurora"
+nome = "Brisa da Aurora"
+descricao = "(Padrão Aurora) Cura 22% da vitalidade do grupo e concede Regeneração."
+target = 3
+damage_type = 7
+power = 0.0
+energy_cost = 18
+effects = Array[ExtResource("1_yl7hg")]([SubResource("Resource_16kel"), SubResource("Resource_2bf1w")])
+require_pattern = &"aurora"
+animation = &"cast"
+vfx = &"cura"
+sfx = &"cura"
+camera = &"party"
+melee = false
+icon = "brisa_aurora"

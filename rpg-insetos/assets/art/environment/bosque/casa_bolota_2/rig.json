@@ -1,0 +1,37 @@
+{
+ "id": "casa_bolota_2",
+ "size": [
+  900,
+  1150
+ ],
+ "origin": [
+  450.0,
+  1130
+ ],
+ "ppu": 170.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    900,
+    1150
+   ],
+   "pivot": [
+    450.0,
+    1130.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.6,
+   "emission": 2.2,
+   "emission_color": [
+    1.0,
+    0.7,
+    0.35
+   ]
+  }
+ ],
+ "variants": {}
+}

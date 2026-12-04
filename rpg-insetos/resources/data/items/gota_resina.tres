@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_wlt2v"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_km5d7"]
+
+[resource]
+script = ExtResource("2_km5d7")
+id = &"gota_resina"
+nome = "Gota de Resina"
+descricao = "Resina fresca escorrida da casca. Melina precisa de três."
+kind = 3
+preco = 0
+icone = "gota_resina"
+cor = Color(0.9098039, 0.627451, 0.1882353, 1)

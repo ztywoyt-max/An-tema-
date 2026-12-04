@@ -1,0 +1,32 @@
+{
+ "id": "flor",
+ "size": [
+  900,
+  1580
+ ],
+ "origin": [
+  450.0,
+  1560
+ ],
+ "ppu": 160.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    900,
+    1580
+   ],
+   "pivot": [
+    450.0,
+    1560.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.3,
+   "translucency": 0.35
+  }
+ ],
+ "variants": {}
+}

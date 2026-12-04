@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_skofd"]
+[ext_resource type="Resource" path="res://resources/data/statuses/velado.tres" id="2_2sqdy"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_pid1s"]
+
+[sub_resource type="Resource" id="Resource_iiwak"]
+script = ExtResource("1_skofd")
+kind = 3
+status = ExtResource("2_2sqdy")
+duration = 2
+
+[sub_resource type="Resource" id="Resource_qixj4"]
+script = ExtResource("1_skofd")
+kind = 5
+value = 10.0
+
+[resource]
+script = ExtResource("3_pid1s")
+id = &"cortina_velada"
+nome = "Cortina Velada"
+descricao = "(Padrão Véu) O grupo fica Velado e ganha um escudo leve."
+target = 3
+damage_type = 7
+power = 0.0
+energy_cost = 14
+effects = Array[ExtResource("1_skofd")]([SubResource("Resource_iiwak"), SubResource("Resource_qixj4")])
+require_pattern = &"veu"
+animation = &"cast"
+vfx = &"veu"
+sfx = &"veu"
+camera = &"party"
+melee = false
+icon = "cortina_velada"

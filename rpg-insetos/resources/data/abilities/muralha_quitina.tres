@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_lflao"]
+[ext_resource type="Resource" path="res://resources/data/statuses/provocando.tres" id="2_2qnfo"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_xaxmy"]
+
+[sub_resource type="Resource" id="Resource_esa30"]
+script = ExtResource("1_lflao")
+kind = 5
+value = 14.0
+
+[sub_resource type="Resource" id="Resource_6s683"]
+script = ExtResource("1_lflao")
+kind = 3
+status = ExtResource("2_2qnfo")
+duration = 2
+on_self = true
+
+[resource]
+script = ExtResource("3_xaxmy")
+id = &"muralha_quitina"
+nome = "Muralha de Quitina"
+descricao = "Fecha a carapaça e provoca os inimigos. O grupo recebe um escudo que cresce com a Defesa de Tarumã."
+target = 3
+damage_type = 7
+power = 0.0
+energy_cost = 14
+resource_gain = 25
+effects = Array[ExtResource("1_lflao")]([SubResource("Resource_esa30"), SubResource("Resource_6s683")])
+animation = &"defend"
+vfx = &"escudo"
+sfx = &"muralha"
+camera = &"self"
+melee = false
+icon = "muralha_quitina"

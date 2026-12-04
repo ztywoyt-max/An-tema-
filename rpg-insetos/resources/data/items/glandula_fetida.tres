@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_1h2a5"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_66tt5"]
+
+[resource]
+script = ExtResource("2_66tt5")
+id = &"glandula_fetida"
+nome = "Glândula Fétida"
+descricao = "Cheiro insuportável. Usada em repelentes."
+kind = 2
+icone = "glandula_fetida"
+cor = Color(0.5647059, 0.627451, 0.3137255, 1)

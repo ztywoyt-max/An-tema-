@@ -1,0 +1,120 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_action_data.gd" id="1_upabh"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_r0p77"]
+[ext_resource type="Resource" path="res://resources/data/statuses/enjoo.tres" id="3_vslf8"]
+[ext_resource type="Script" path="res://scripts/data/drop_data.gd" id="4_b0tli"]
+[ext_resource type="Script" path="res://scripts/data/enemy_part_data.gd" id="5_aihrk"]
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="6_cbo1u"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="7_a37va"]
+
+[sub_resource type="Resource" id="Resource_e2vaj"]
+script = ExtResource("2_r0p77")
+kind = 3
+status = ExtResource("3_vslf8")
+duration = 2
+chance = 0.6
+
+[sub_resource type="Resource" id="Resource_12e37"]
+script = ExtResource("1_upabh")
+id = &"nuvem_fetida"
+nome = "Nuvem Fétida"
+descricao = "Uma nuvem química envolve todo o grupo."
+power = 55.0
+damage_type = 3
+stat = 1
+target = 1
+hit_times = Array[float]([0.8])
+telegraph = 1.0
+parryable = false
+posture_power = 6.0
+effects = Array[ExtResource("2_r0p77")]([SubResource("Resource_e2vaj")])
+weight = 1.6
+cooldown = 1
+animation = &"skill"
+vfx = &"nuvem"
+sfx = &"nuvem"
+cue_color = Color(0.7, 0.9, 0.3, 1)
+source_part = &"glandula"
+
+[sub_resource type="Resource" id="Resource_fouhx"]
+script = ExtResource("1_upabh")
+id = &"investida_escudo"
+nome = "Investida do Escudo"
+descricao = "Avança com o escutelo à frente."
+hit_times = Array[float]([0.75])
+telegraph = 1.0
+posture_power = 22.0
+weight = 1.5
+vfx = &"impacto"
+sfx = &"impacto"
+
+[sub_resource type="Resource" id="Resource_irlnu"]
+script = ExtResource("1_upabh")
+id = &"escudo_blindado"
+nome = "Escudo Blindado"
+descricao = "Recolhe patas e antenas sob o escudo."
+power = 0.0
+target = 4
+cooldown = 2
+condition = &"vida_baixa"
+special = &"defender"
+animation = &"defend"
+sfx = &"guarda"
+
+[sub_resource type="Resource" id="Resource_7tgpk"]
+script = ExtResource("4_b0tli")
+item = &"glandula_fetida"
+
+[sub_resource type="Resource" id="Resource_bwteg"]
+script = ExtResource("4_b0tli")
+item = &"polen_dourado"
+chance = 0.15
+
+[sub_resource type="Resource" id="Resource_n183f"]
+script = ExtResource("5_aihrk")
+id = &"glandula"
+nome = "Glândula odorífera"
+vida = 50.0
+osso = "thorax"
+efeito_quebra = &"desarmar"
+descricao_quebra = "Sem a glândula, não solta a Nuvem Fétida."
+
+[sub_resource type="Resource" id="Resource_qs2u4"]
+script = ExtResource("7_a37va")
+vitalidade = 250.0
+forca = 16.0
+defesa = 19.0
+agilidade = 6.0
+precisao = 10.0
+resistencia = 12.0
+potencia = 14.0
+postura = 90.0
+
+[resource]
+script = ExtResource("6_cbo1u")
+id = &"percevejo"
+nome = "Percevejo-escudo"
+descricao = "Um escudo vivo que anda devagar e espalha uma nuvem química capaz de derrubar quem respira perto."
+categoria = &"defensiva"
+classificacao = "Inseto (Hemiptera, Pentatomidae)"
+nivel = 4
+stats = SubResource("Resource_qs2u4")
+afinidades = {
+0: 0.75,
+1: 1.3,
+2: 1.2,
+3: 0.5
+}
+postura_max = 90.0
+partes = Array[ExtResource("5_aihrk")]([SubResource("Resource_n183f")])
+acoes = Array[ExtResource("1_upabh")]([SubResource("Resource_12e37"), SubResource("Resource_fouhx"), SubResource("Resource_irlnu")])
+xp = 34
+seiva = 14
+drops = Array[ExtResource("4_b0tli")]([SubResource("Resource_7tgpk"), SubResource("Resource_bwteg")])
+rig = "res://assets/art/enemies/percevejo"
+familia_anim = "percevejo"
+escala = 0.95
+velocidade_campo = 1.4
+raio_visao = 4.5
+dica_bestiario = "Resistente a Impacto e Química. Use cortes e perfurações. Quebre a glândula."

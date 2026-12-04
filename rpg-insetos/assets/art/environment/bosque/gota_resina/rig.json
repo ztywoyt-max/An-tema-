@@ -1,0 +1,37 @@
+{
+ "id": "gota_resina",
+ "size": [
+  260,
+  320
+ ],
+ "origin": [
+  130.0,
+  300
+ ],
+ "ppu": 240.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    260,
+    320
+   ],
+   "pivot": [
+    130.0,
+    300.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 1.0,
+   "emission": 1.6,
+   "emission_color": [
+    1.0,
+    0.7,
+    0.25
+   ]
+  }
+ ],
+ "variants": {}
+}

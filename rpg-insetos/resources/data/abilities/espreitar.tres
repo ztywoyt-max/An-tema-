@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_b1rua"]
+[ext_resource type="Resource" path="res://resources/data/statuses/espreita.tres" id="2_2j4mu"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_tf6o8"]
+
+[sub_resource type="Resource" id="Resource_yk76v"]
+script = ExtResource("1_b1rua")
+kind = 3
+status = ExtResource("2_2j4mu")
+duration = 2
+on_self = true
+
+[sub_resource type="Resource" id="Resource_qc27f"]
+script = ExtResource("1_b1rua")
+kind = 9
+value = 0.35
+on_self = true
+
+[resource]
+script = ExtResource("3_tf6o8")
+id = &"espreitar"
+nome = "Postura de Caça"
+descricao = "Imobilidade absoluta. +40 de Foco, o próximo ataque é crítico garantido e Quina age mais cedo."
+kind = 2
+target = 4
+damage_type = 7
+power = 0.0
+energy_cost = 6
+resource_gain = 40
+effects = Array[ExtResource("1_b1rua")]([SubResource("Resource_yk76v"), SubResource("Resource_qc27f")])
+animation = &"defend"
+vfx = &"foco"
+sfx = &"foco"
+camera = &"self"
+melee = false
+icon = "espreitar"

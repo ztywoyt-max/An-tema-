@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_qwtp0"]
+
+[resource]
+script = ExtResource("1_qwtp0")
+id = &"velado"
+nome = "Velado"
+descricao = "Envolto em escamas cintilantes: ataques inimigos erram 20% das vezes."
+cor = Color(0.78431374, 0.84705883, 0.9411765, 1)
+positivo = true
+modificadores = {
+"agilidade": 1.25
+}
+icone = "velado"
+tag = &"velado"

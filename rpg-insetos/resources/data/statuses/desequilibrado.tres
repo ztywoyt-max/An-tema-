@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_epor8"]
+
+[resource]
+script = ExtResource("1_epor8")
+id = &"desequilibrado"
+nome = "Desequilibrado"
+descricao = "Rajadas de vento reduzem a agilidade."
+cor = Color(0.7529412, 0.8784314, 0.9098039, 1)
+modificadores = {
+"agilidade": 0.75
+}
+icone = "desequilibrado"
+tag = &"desequilibrado"

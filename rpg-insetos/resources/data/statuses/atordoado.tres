@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_lhj64"]
+
+[resource]
+script = ExtResource("1_lhj64")
+id = &"atordoado"
+nome = "Atordoado"
+descricao = "Perde o próximo turno."
+cor = Color(0.9411765, 0.7529412, 0.2509804, 1)
+duracao_padrao = 1
+impede_acao = true
+icone = "atordoado"
+tag = &"atordoado"

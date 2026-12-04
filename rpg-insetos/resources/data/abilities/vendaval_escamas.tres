@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_0ntpk"]
+[ext_resource type="Resource" path="res://resources/data/statuses/desequilibrado.tres" id="2_px7aj"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_icd12"]
+
+[sub_resource type="Resource" id="Resource_65nlq"]
+script = ExtResource("1_0ntpk")
+kind = 3
+status = ExtResource("2_px7aj")
+duration = 2
+chance = 0.5
+
+[resource]
+script = ExtResource("3_icd12")
+id = &"vendaval_escamas"
+nome = "Vendaval de Escamas"
+descricao = "(Evolução) As caudas das asas cortam o ar: três rajadas em todos os inimigos."
+target = 1
+damage_type = 6
+stat = 1
+power = 52.0
+hits = 3
+energy_cost = 20
+effects = Array[ExtResource("1_0ntpk")]([SubResource("Resource_65nlq")])
+reaches_air = true
+animation = &"cast"
+vfx = &"escamas"
+sfx = &"vendaval"
+melee = false
+icon = "vendaval_escamas"

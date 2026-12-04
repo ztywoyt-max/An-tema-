@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_4ap2u"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_eqdrd"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_30wk6"]
+
+[sub_resource type="Resource" id="Resource_1ckjk"]
+script = ExtResource("1_4ap2u")
+resistencia = 3.0
+
+[resource]
+script = ExtResource("3_30wk6")
+id = &"amuleto_orvalho"
+nome = "Amuleto de Orvalho"
+descricao = "Uma gota que nunca evapora. Recupera 3% de vitalidade no início de cada turno."
+kind = 1
+preco = 90
+icone = "amuleto_orvalho"
+cor = Color(0.627451, 0.84705883, 0.9098039, 1)
+slot = &"amuleto"
+bonus = SubResource("Resource_1ckjk")
+passiva = &"orvalho"
+passiva_descricao = "+3% de vitalidade por turno."

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_835m6"]
+
+[resource]
+script = ExtResource("1_835m6")
+id = &"ilusao"
+nome = "Iludido"
+descricao = "Vê miragens: 30% de chance de errar."
+cor = Color(0.84705883, 0.627451, 0.9098039, 1)
+chance_erro = 0.3
+icone = "ilusao"
+tag = &"ilusao"

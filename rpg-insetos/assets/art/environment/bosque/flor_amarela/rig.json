@@ -1,0 +1,32 @@
+{
+ "id": "flor_amarela",
+ "size": [
+  900,
+  1280
+ ],
+ "origin": [
+  450.0,
+  1260
+ ],
+ "ppu": 160.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    900,
+    1280
+   ],
+   "pivot": [
+    450.0,
+    1260.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.3,
+   "translucency": 0.35
+  }
+ ],
+ "variants": {}
+}

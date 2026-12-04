@@ -1,0 +1,206 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_mrthf"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_y7yt8"]
+[ext_resource type="Resource" path="res://resources/data/abilities/cortina_velada.tres" id="3_x8md2"]
+[ext_resource type="Resource" path="res://resources/data/abilities/danca_miragem.tres" id="4_t8dxm"]
+[ext_resource type="Resource" path="res://resources/data/abilities/borboleta_basico.tres" id="5_a5hyg"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="6_3md3d"]
+[ext_resource type="Resource" path="res://resources/data/abilities/trocar_padrao.tres" id="7_qeldk"]
+[ext_resource type="Resource" path="res://resources/data/abilities/po_escamas.tres" id="8_jffay"]
+[ext_resource type="Resource" path="res://resources/data/abilities/lampejo_prismatico.tres" id="9_22b78"]
+[ext_resource type="Resource" path="res://resources/data/abilities/brisa_aurora.tres" id="10_qvojw"]
+[ext_resource type="Resource" path="res://resources/data/abilities/chama_escarlate.tres" id="11_ukbde"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="12_ru3id"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="13_d6qmh"]
+[ext_resource type="Resource" path="res://resources/data/abilities/vendaval_escamas.tres" id="14_1x3i8"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="15_hqobi"]
+[ext_resource type="Resource" path="res://resources/data/abilities/eclipse_mil_cores.tres" id="16_dxshc"]
+
+[sub_resource type="Resource" id="Resource_13d0x"]
+script = ExtResource("2_y7yt8")
+potencia = 3.0
+
+[sub_resource type="Resource" id="Resource_olde5"]
+script = ExtResource("1_mrthf")
+id = &"br_escamas_refinadas"
+nome = "Escamas Refinadas"
+descricao = "Potência especial +3."
+bonus = SubResource("Resource_13d0x")
+
+[sub_resource type="Resource" id="Resource_gy836"]
+script = ExtResource("1_mrthf")
+id = &"br_padrao_veu"
+nome = "Padrão: Véu"
+descricao = "Desbloqueia o padrão Véu e a Cortina Velada."
+requisitos = Array[StringName]([&"br_escamas_refinadas"])
+habilidade = ExtResource("3_x8md2")
+passiva = &"padrao_veu"
+posicao = Vector2(-1, 1)
+
+[sub_resource type="Resource" id="Resource_vk3i4"]
+script = ExtResource("1_mrthf")
+id = &"br_padrao_miragem"
+nome = "Padrão: Miragem"
+descricao = "Desbloqueia o padrão Miragem e a Dança das Miragens."
+custo = 2
+requisitos = Array[StringName]([&"br_padrao_veu"])
+habilidade = ExtResource("4_t8dxm")
+passiva = &"padrao_miragem"
+posicao = Vector2(-1, 2)
+
+[sub_resource type="Resource" id="Resource_cie00"]
+script = ExtResource("1_mrthf")
+id = &"br_pigmento"
+nome = "Pigmento Abundante"
+descricao = "+50% de Pigmento gerado."
+requisitos = Array[StringName]([&"br_escamas_refinadas"])
+passiva = &"pigmento_extra"
+posicao = Vector2(1, 1)
+
+[sub_resource type="Resource" id="Resource_to1d4"]
+script = ExtResource("2_y7yt8")
+agilidade = 3.0
+
+[sub_resource type="Resource" id="Resource_ilqco"]
+script = ExtResource("1_mrthf")
+id = &"br_voo_leve"
+nome = "Voo Leve"
+descricao = "Agilidade +3."
+bonus = SubResource("Resource_to1d4")
+posicao = Vector2(2, 0)
+
+[sub_resource type="Resource" id="Resource_lc8u3"]
+script = ExtResource("2_y7yt8")
+energia = 15.0
+
+[sub_resource type="Resource" id="Resource_bcckk"]
+script = ExtResource("1_mrthf")
+id = &"br_nectar_interior"
+nome = "Néctar Interior"
+descricao = "Energia +15."
+requisitos = Array[StringName]([&"br_voo_leve"])
+bonus = SubResource("Resource_lc8u3")
+posicao = Vector2(2, 1)
+
+[sub_resource type="Resource" id="Resource_21fel"]
+script = ExtResource("1_mrthf")
+id = &"br_polinizacao"
+nome = "Polinização"
+descricao = "A cura passiva da Aurora sobe de 4% para 7%."
+custo = 2
+requisitos = Array[StringName]([&"br_pigmento"])
+passiva = &"aurora_forte"
+posicao = Vector2(1, 2)
+
+[sub_resource type="Resource" id="Resource_8v64w"]
+script = ExtResource("2_y7yt8")
+vitalidade = 82.0
+energia = 60.0
+forca = 7.0
+defesa = 8.0
+agilidade = 14.0
+precisao = 13.0
+resistencia = 14.0
+potencia = 16.0
+postura = 45.0
+
+[sub_resource type="Resource" id="Resource_qlqys"]
+script = ExtResource("2_y7yt8")
+vitalidade = 8.0
+energia = 3.5
+forca = 0.6
+defesa = 0.7
+agilidade = 1.2
+precisao = 1.0
+resistencia = 1.3
+potencia = 1.7
+postura = 2.5
+
+[sub_resource type="Resource" id="Resource_06jnl"]
+script = ExtResource("2_y7yt8")
+energia = 5.0
+potencia = 2.0
+
+[sub_resource type="Resource" id="Resource_qdhsg"]
+script = ExtResource("2_y7yt8")
+agilidade = 4.0
+potencia = 4.0
+
+[sub_resource type="Resource" id="Resource_5owmy"]
+script = ExtResource("13_d6qmh")
+id = &"rabo_andorinha"
+nome = "Asas de Rabo-de-Andorinha"
+descricao = "As asas posteriores ganham caudas longas."
+nivel_req = 6
+bonus = SubResource("Resource_qdhsg")
+habilidades_novas = Array[ExtResource("6_3md3d")]([ExtResource("14_1x3i8")])
+variante_visual = "evo"
+mudanca_fisica = "Asas posteriores com caudas de andorinha e bordas recortadas; voo mais rápido e cortante."
+
+[sub_resource type="Resource" id="Resource_hsswv"]
+script = ExtResource("12_ru3id")
+id = &"heliconia"
+nome = "Linhagem Helicônia"
+descricao = "Asas longas, voo paciente e escamas de pigmento denso."
+bonus = SubResource("Resource_06jnl")
+evolucoes = Array[ExtResource("13_d6qmh")]([SubResource("Resource_5owmy")])
+implementada = true
+
+[sub_resource type="Resource" id="Resource_s086k"]
+script = ExtResource("2_y7yt8")
+resistencia = 4.0
+
+[sub_resource type="Resource" id="Resource_6i4hi"]
+script = ExtResource("12_ru3id")
+id = &"morpho"
+nome = "Linhagem Morpho"
+descricao = "Azul estrutural que desvia luz. (Prevista)"
+bonus = SubResource("Resource_s086k")
+
+[sub_resource type="Resource" id="Resource_61gwr"]
+script = ExtResource("2_y7yt8")
+defesa = 3.0
+
+[sub_resource type="Resource" id="Resource_csqhk"]
+script = ExtResource("12_ru3id")
+id = &"coruja"
+nome = "Linhagem Olho-de-coruja"
+descricao = "Ocelos gigantes que assustam predadores. (Prevista)"
+bonus = SubResource("Resource_61gwr")
+
+[resource]
+script = ExtResource("15_hqobi")
+id = &"borboleta"
+nome = "Borboleta"
+nome_personagem = "Aurélia"
+descricao = "Borboleta de asas que mudam de padrão como quem muda de humor. Cura, protege, ilude e queima — conforme as cores que escolhe vestir."
+cultura = "As borboletas guardam a memória do povo em padrões de escamas: cada família tem um desenho, e cada desenho é uma canção. Passaram a infância como lagartas e não esquecem quem as protegeu."
+papel = "Suporte / dano de luz"
+jogavel = true
+base = SubResource("Resource_8v64w")
+crescimento = SubResource("Resource_qlqys")
+recurso_id = &"pigmento"
+recurso_nome = "Pigmento"
+recurso_descricao = "Gerado ao atacar. Paga a Muda de Padrão. Cada padrão muda as habilidades e dá um efeito passivo: Aurora (cura o grupo), Brasa (+20% de dano e queimaduras), Véu (protege o grupo), Miragem (ilude os inimigos)."
+ataque_basico = ExtResource("5_a5hyg")
+habilidades_iniciais = Array[ExtResource("6_3md3d")]([ExtResource("7_qeldk"), ExtResource("8_jffay"), ExtResource("9_22b78"), ExtResource("10_qvojw"), ExtResource("11_ukbde")])
+suprema = ExtResource("16_dxshc")
+arvore = Array[ExtResource("1_mrthf")]([SubResource("Resource_olde5"), SubResource("Resource_gy836"), SubResource("Resource_vk3i4"), SubResource("Resource_cie00"), SubResource("Resource_ilqco"), SubResource("Resource_bcckk"), SubResource("Resource_21fel")])
+linhagens = Array[ExtResource("12_ru3id")]([SubResource("Resource_hsswv"), SubResource("Resource_6i4hi"), SubResource("Resource_csqhk")])
+slots_equipamento = Array[StringName]([&"cabeca", &"dorso", &"amuleto"])
+anatomia_tags = Array[StringName]([&"asas_escamadas", &"antenas", &"proboscide"])
+tags = Array[StringName]([&"voadora", &"luz"])
+limitacoes = "Frágil: pouca Defesa e Vitalidade. Patas delicadas não usam equipamentos de membros. Os padrões avançados exigem treino (árvore)."
+afinidades = {
+3: 1.1,
+4: 0.75,
+6: 1.25
+}
+exploracao_habilidade = &"planar"
+exploracao_nome = "Planar"
+exploracao_descricao = "Atravessa vãos planando e alcança flores e galhos altos."
+rig_costas = "res://assets/art/characters/borboleta/costas"
+familia_anim = "borboleta"
+cor_tema = Color(0.9411765, 0.627451, 0.2509804, 1)
+retrato = "borboleta"

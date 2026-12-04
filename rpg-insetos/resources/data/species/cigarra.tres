@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_moggr"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_1f710"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_0uqtx"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="4_doosx"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="5_5np8k"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="6_qv63l"]
+
+[sub_resource type="Resource" id="Resource_hwsdp"]
+script = ExtResource("2_1f710")
+vitalidade = 92.0
+energia = 52.0
+forca = 10.0
+defesa = 12.0
+agilidade = 10.0
+precisao = 12.0
+resistencia = 12.0
+potencia = 14.0
+postura = 52.0
+
+[sub_resource type="Resource" id="Resource_if7hi"]
+script = ExtResource("2_1f710")
+vitalidade = 9.0
+energia = 3.0
+forca = 1.2
+defesa = 1.1
+agilidade = 1.0
+precisao = 1.0
+resistencia = 1.0
+potencia = 1.2
+postura = 3.0
+
+[sub_resource type="Resource" id="Resource_5v8lo"]
+script = ExtResource("2_1f710")
+
+[sub_resource type="Resource" id="Resource_pjggj"]
+script = ExtResource("4_doosx")
+id = &"cigarra_l0"
+nome = "Cigarra-do-cerrado"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_5v8lo")
+
+[sub_resource type="Resource" id="Resource_27qpm"]
+script = ExtResource("2_1f710")
+
+[sub_resource type="Resource" id="Resource_3pf3l"]
+script = ExtResource("4_doosx")
+id = &"cigarra_l1"
+nome = "Cigarra-verde"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_27qpm")
+
+[sub_resource type="Resource" id="Resource_e8nk6"]
+script = ExtResource("2_1f710")
+
+[sub_resource type="Resource" id="Resource_ybgcx"]
+script = ExtResource("4_doosx")
+id = &"cigarra_l2"
+nome = "Cigarra-periódica"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_e8nk6")
+
+[resource]
+script = ExtResource("6_qv63l")
+id = &"cigarra"
+nome = "Cigarra"
+descricao = "Constrói Ressonância cantando; ondas que atordoam e fortalecem."
+cultura = "Passam anos sob a terra e cantam um verão inteiro; cada canção é um testamento."
+papel = "Controle sonoro / bardo"
+base = SubResource("Resource_hwsdp")
+crescimento = SubResource("Resource_if7hi")
+recurso_id = &"ressonância"
+recurso_nome = "Ressonância"
+recurso_descricao = "Constrói Ressonância cantando; ondas que atordoam e fortalecem."
+linhagens = Array[ExtResource("4_doosx")]([SubResource("Resource_pjggj"), SubResource("Resource_3pf3l"), SubResource("Resource_ybgcx")])
+limitacoes = "Ressonância cai se a cigarra for interrompida."
+exploracao_habilidade = &"cantar"
+exploracao_nome = "Canto"

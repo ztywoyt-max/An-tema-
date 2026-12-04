@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_yae1i"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_igtwa"]
+
+[sub_resource type="Resource" id="Resource_hdqhe"]
+script = ExtResource("1_yae1i")
+kind = 11
+value = 0.4
+
+[resource]
+script = ExtResource("2_igtwa")
+id = &"ambar_quente"
+nome = "Âmbar Quente"
+descricao = "Reanima um aliado caído com 40% da vitalidade."
+preco = 60
+icone = "ambar_quente"
+cor = Color(0.8784314, 0.5647059, 0.1882353, 1)
+efeitos = Array[ExtResource("1_yae1i")]([SubResource("Resource_hdqhe")])
+alvo = 6
+uso_em_campo = true

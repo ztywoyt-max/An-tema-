@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_gubx1"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_c4ghb"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_h77ee"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="4_o54ta"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="5_db2ow"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="6_xa5o2"]
+
+[sub_resource type="Resource" id="Resource_4hap4"]
+script = ExtResource("2_c4ghb")
+vitalidade = 95.0
+energia = 42.0
+forca = 16.0
+defesa = 11.0
+agilidade = 14.0
+precisao = 11.0
+resistencia = 9.0
+potencia = 8.0
+postura = 55.0
+
+[sub_resource type="Resource" id="Resource_awvd7"]
+script = ExtResource("2_c4ghb")
+vitalidade = 9.0
+energia = 3.0
+forca = 1.2
+defesa = 1.1
+agilidade = 1.0
+precisao = 1.0
+resistencia = 1.0
+potencia = 1.2
+postura = 3.0
+
+[sub_resource type="Resource" id="Resource_khvp6"]
+script = ExtResource("2_c4ghb")
+
+[sub_resource type="Resource" id="Resource_d5w2r"]
+script = ExtResource("4_o54ta")
+id = &"gafanhoto_l0"
+nome = "Gafanhoto-migratório"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_khvp6")
+
+[sub_resource type="Resource" id="Resource_oic0y"]
+script = ExtResource("2_c4ghb")
+
+[sub_resource type="Resource" id="Resource_q0j6y"]
+script = ExtResource("4_o54ta")
+id = &"gafanhoto_l1"
+nome = "Esperança"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_oic0y")
+
+[sub_resource type="Resource" id="Resource_wpu0w"]
+script = ExtResource("2_c4ghb")
+
+[sub_resource type="Resource" id="Resource_0ihk7"]
+script = ExtResource("4_o54ta")
+id = &"gafanhoto_l2"
+nome = "Gafanhoto-pintado"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_wpu0w")
+
+[resource]
+script = ExtResource("6_xa5o2")
+id = &"gafanhoto"
+nome = "Gafanhoto"
+descricao = "Carrega Tensão nas patas traseiras para saltos devastadores."
+cultura = "Clãs migratórios, música de estridulação e uma memória coletiva de nuvens famintas."
+papel = "Mobilidade / dano explosivo"
+base = SubResource("Resource_4hap4")
+crescimento = SubResource("Resource_awvd7")
+recurso_id = &"tensão"
+recurso_nome = "Tensão"
+recurso_descricao = "Carrega Tensão nas patas traseiras para saltos devastadores."
+linhagens = Array[ExtResource("4_o54ta")]([SubResource("Resource_d5w2r"), SubResource("Resource_q0j6y"), SubResource("Resource_0ihk7")])
+limitacoes = "Ataques mais fortes exigem turnos de carga."
+exploracao_habilidade = &"saltar"
+exploracao_nome = "Salto"

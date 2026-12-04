@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_b4hqt"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_0gbui"]
+
+[resource]
+script = ExtResource("2_0gbui")
+id = &"laminas_cruzadas"
+nome = "Lâminas Cruzadas"
+descricao = "Três cortes cruzados que destroem a postura do alvo."
+damage_type = 1
+power = 48.0
+hits = 3
+posture_power = 20.0
+energy_cost = 14
+resource_gain = 10
+reaches_air = true
+animation = &"skill"
+vfx = &"corte"
+sfx = &"lamina"
+icon = "laminas_cruzadas"

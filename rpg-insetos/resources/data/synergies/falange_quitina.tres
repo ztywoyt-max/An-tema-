@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/data/abilities/combo_falange_quitina.tres" id="1_uy0le"]
+[ext_resource type="Script" path="res://scripts/data/synergy_data.gd" id="2_ynh0f"]
+
+[resource]
+script = ExtResource("2_ynh0f")
+id = &"falange_quitina"
+nome = "Falange de Quitina"
+descricao = "(Prevista: Formiga + Besouro) Muralha em formação: escudo e contra-ataque."
+especie_a = &"formiga"
+especie_b = &"besouro"
+habilidade = ExtResource("1_uy0le")
+implementada = false

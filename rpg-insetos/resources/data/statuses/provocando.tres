@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_krcu0"]
+
+[resource]
+script = ExtResource("1_krcu0")
+id = &"provocando"
+nome = "Provocando"
+descricao = "Atrai os ataques inimigos."
+cor = Color(0.8156863, 0.627451, 0.3764706, 1)
+positivo = true
+icone = "provocando"
+tag = &"provocando"

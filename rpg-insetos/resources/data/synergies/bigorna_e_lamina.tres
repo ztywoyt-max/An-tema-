@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/data/abilities/combo_bigorna_lamina.tres" id="1_q02st"]
+[ext_resource type="Script" path="res://scripts/data/synergy_data.gd" id="2_a3msr"]
+
+[resource]
+script = ExtResource("2_a3msr")
+id = &"bigorna_e_lamina"
+nome = "Bigorna e Lâmina"
+descricao = "Tarumã prende o alvo com o chifre e Quina corta o ponto exposto. Dano de postura enorme e Marca."
+especie_a = &"besouro"
+especie_b = &"louva_deus"
+habilidade = ExtResource("1_q02st")

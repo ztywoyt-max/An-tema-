@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_t5xuu"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_wpqyv"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_f5m20"]
+
+[sub_resource type="Resource" id="Resource_72dnr"]
+script = ExtResource("1_t5xuu")
+vitalidade = 20.0
+agilidade = 2.0
+resistencia = 2.0
+
+[resource]
+script = ExtResource("3_f5m20")
+id = &"pingente_pena"
+nome = "Pingente de Pena"
+descricao = "Feito com uma pena do Devorador. Quem o usa não teme o céu."
+kind = 1
+preco = 0
+icone = "pingente_pena"
+cor = Color(0.5411765, 0.41568628, 0.2901961, 1)
+slot = &"amuleto"
+bonus = SubResource("Resource_72dnr")

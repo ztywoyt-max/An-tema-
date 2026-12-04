@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_3sgcs"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_rkt8x"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_36kku"]
+
+[sub_resource type="Resource" id="Resource_xnt6d"]
+script = ExtResource("1_3sgcs")
+defesa = 3.0
+resistencia = 2.0
+
+[resource]
+script = ExtResource("3_36kku")
+id = &"verniz_elitros"
+nome = "Verniz de Élitros"
+descricao = "Camada de cera de abelha que endurece os élitros."
+kind = 1
+preco = 40
+icone = "verniz_elitros"
+cor = Color(0.47843137, 0.6901961, 0.4392157, 1)
+slot = &"dorso"
+anatomia_req = Array[StringName]([&"elitros"])
+bonus = SubResource("Resource_xnt6d")

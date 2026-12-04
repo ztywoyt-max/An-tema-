@@ -1,0 +1,33 @@
+{
+ "id": "teia",
+ "size": [
+  1000,
+  1000
+ ],
+ "origin": [
+  500.0,
+  980
+ ],
+ "ppu": 170.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    1000,
+    1000
+   ],
+   "pivot": [
+    500.0,
+    980.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.9,
+   "translucency": 0.6,
+   "iridescence": 0.3
+  }
+ ],
+ "variants": {}
+}

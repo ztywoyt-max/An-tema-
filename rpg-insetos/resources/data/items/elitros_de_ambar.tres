@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_rwtg8"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_x5hqr"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_rmuem"]
+
+[sub_resource type="Resource" id="Resource_fn1pt"]
+script = ExtResource("1_rwtg8")
+vitalidade = 15.0
+defesa = 7.0
+agilidade = -1.0
+
+[resource]
+script = ExtResource("3_rmuem")
+id = &"elitros_de_ambar"
+nome = "Élitros de Âmbar"
+descricao = "Revestimento de âmbar fóssil. Pesado, quase indestrutível."
+kind = 1
+preco = 160
+icone = "elitros_de_ambar"
+cor = Color(0.8784314, 0.627451, 0.2509804, 1)
+slot = &"dorso"
+anatomia_req = Array[StringName]([&"elitros"])
+bonus = SubResource("Resource_fn1pt")

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AtmosphereProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/atmosphere_profile.gd" id="1_8q248"]
+
+[resource]
+script = ExtResource("1_8q248")
+id = &"extensao_ocre"
+nome = "Extensão Ocre"
+paleta = PackedColorArray(0.39607844, 0.26666668, 0.1882353, 1, 0.6666667, 0.44313726, 0.26666668, 1, 0.7882353, 0.5803922, 0.32941177, 1, 0.90588236, 0.7254902, 0.45882353, 1, 0.9137255, 0.83137256, 0.6784314, 1)
+sol_cor = Color(1, 0.86, 0.6, 1)
+sol_energia = 1.6
+sol_rotacao = Vector3(-55, 30, 0)
+ambiente_cor = Color(0.6, 0.45, 0.3, 1)
+ceu_topo = Color(0.8, 0.6, 0.38, 1)
+ceu_horizonte = Color(0.96, 0.86, 0.68, 1)
+nevoa_cor = Color(0.82, 0.62, 0.42, 1)
+nevoa_densidade = 0.015
+tom = Color(1, 0.8, 0.55, 0.12)
+reflexo = Color(1, 0.75, 0.45, 0.8)
+sombra = Color(0.36, 0.2, 0.14, 0.6)
+recorte = Color(1, 0.85, 0.6, 0.55)
+saturacao = 0.95
+temperatura = 0.6
+particulas = &"poeira"
+ambiencia = &"deserto"

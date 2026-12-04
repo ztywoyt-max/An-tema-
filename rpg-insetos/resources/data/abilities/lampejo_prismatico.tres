@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_s253v"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_0jgh1"]
+
+[resource]
+script = ExtResource("2_0jgh1")
+id = &"lampejo_prismatico"
+nome = "Lampejo Prismático"
+descricao = "A luz atravessa as escamas e se parte em mil cores contra todos os inimigos."
+target = 1
+damage_type = 4
+stat = 1
+power = 105.0
+posture_power = 12.0
+energy_cost = 16
+reaches_air = true
+animation = &"cast"
+vfx = &"prisma"
+sfx = &"luz"
+melee = false
+icon = "lampejo_prismatico"

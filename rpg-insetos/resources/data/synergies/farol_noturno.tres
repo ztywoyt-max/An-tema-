@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/data/abilities/combo_farol_noturno.tres" id="1_padv0"]
+[ext_resource type="Script" path="res://scripts/data/synergy_data.gd" id="2_581gg"]
+
+[resource]
+script = ExtResource("2_581gg")
+id = &"farol_noturno"
+nome = "Farol Noturno"
+descricao = "(Prevista: Vaga-lume + Mariposa) Luz atrai e cega todos os inimigos."
+especie_a = &"vaga_lume"
+especie_b = &"mariposa"
+habilidade = ExtResource("1_padv0")
+implementada = false

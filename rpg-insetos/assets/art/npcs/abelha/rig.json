@@ -1,0 +1,350 @@
+{
+ "id": "abelha",
+ "size": [
+  800,
+  820
+ ],
+ "origin": [
+  400,
+  780
+ ],
+ "ppu": 540.0,
+ "parts": [
+  {
+   "name": "thorax",
+   "rect": [
+    280,
+    422,
+    240,
+    196
+   ],
+   "pivot": [
+    400.0,
+    560.0
+   ],
+   "parent": null,
+   "z": 20
+  },
+  {
+   "name": "abdomen",
+   "rect": [
+    272,
+    276,
+    256,
+    216
+   ],
+   "pivot": [
+    400.0,
+    470.0
+   ],
+   "parent": "thorax",
+   "z": 10
+  },
+  {
+   "name": "wing_l",
+   "rect": [
+    89,
+    286,
+    261,
+    221
+   ],
+   "pivot": [
+    340.0,
+    480.0
+   ],
+   "parent": "thorax",
+   "z": 4,
+   "translucent": true,
+   "opacity": 0.55
+  },
+  {
+   "name": "wing_r",
+   "rect": [
+    450,
+    286,
+    261,
+    221
+   ],
+   "pivot": [
+    460.0,
+    480.0
+   ],
+   "parent": "thorax",
+   "z": 4,
+   "translucent": true,
+   "opacity": 0.55
+  },
+  {
+   "name": "head",
+   "rect": [
+    270,
+    526,
+    260,
+    244
+   ],
+   "pivot": [
+    400.0,
+    592.0
+   ],
+   "parent": "thorax",
+   "z": 34
+  },
+  {
+   "name": "antenna_l",
+   "rect": [
+    238,
+    482,
+    150,
+    120
+   ],
+   "pivot": [
+    376.0,
+    590.0
+   ],
+   "parent": "head",
+   "z": 36
+  },
+  {
+   "name": "antenna_r",
+   "rect": [
+    412,
+    482,
+    150,
+    120
+   ],
+   "pivot": [
+    424.0,
+    590.0
+   ],
+   "parent": "head",
+   "z": 36
+  },
+  {
+   "name": "leg_f_l_upper",
+   "rect": [
+    275,
+    582,
+    97,
+    73
+   ],
+   "pivot": [
+    352.0,
+    600.0
+   ],
+   "parent": "thorax",
+   "z": 36
+  },
+  {
+   "name": "leg_f_l_lower",
+   "rect": [
+    235,
+    614,
+    81,
+    177
+   ],
+   "pivot": [
+    290.0,
+    640.0
+   ],
+   "parent": "leg_f_l_upper",
+   "z": 37
+  },
+  {
+   "name": "leg_f_r_upper",
+   "rect": [
+    428,
+    582,
+    97,
+    73
+   ],
+   "pivot": [
+    448.0,
+    600.0
+   ],
+   "parent": "thorax",
+   "z": 36
+  },
+  {
+   "name": "leg_f_r_lower",
+   "rect": [
+    484,
+    614,
+    81,
+    177
+   ],
+   "pivot": [
+    510.0,
+    640.0
+   ],
+   "parent": "leg_f_r_upper",
+   "z": 37
+  },
+  {
+   "name": "leg_m_l_upper",
+   "rect": [
+    235,
+    545,
+    135,
+    43
+   ],
+   "pivot": [
+    350.0,
+    570.0
+   ],
+   "parent": "thorax",
+   "z": 8
+  },
+  {
+   "name": "leg_m_l_lower",
+   "rect": [
+    177,
+    534,
+    99,
+    233
+   ],
+   "pivot": [
+    250.0,
+    560.0
+   ],
+   "parent": "leg_m_l_upper",
+   "z": 9
+  },
+  {
+   "name": "leg_m_r_upper",
+   "rect": [
+    430,
+    545,
+    135,
+    43
+   ],
+   "pivot": [
+    450.0,
+    570.0
+   ],
+   "parent": "thorax",
+   "z": 8
+  },
+  {
+   "name": "leg_m_r_lower",
+   "rect": [
+    524,
+    534,
+    99,
+    233
+   ],
+   "pivot": [
+    550.0,
+    560.0
+   ],
+   "parent": "leg_m_r_upper",
+   "z": 9
+  },
+  {
+   "name": "leg_h_l_upper",
+   "rect": [
+    255,
+    485,
+    125,
+    73
+   ],
+   "pivot": [
+    360.0,
+    540.0
+   ],
+   "parent": "thorax",
+   "z": 6
+  },
+  {
+   "name": "leg_h_l_lower",
+   "rect": [
+    193,
+    474,
+    103,
+    244
+   ],
+   "pivot": [
+    270.0,
+    500.0
+   ],
+   "parent": "leg_h_l_upper",
+   "z": 7
+  },
+  {
+   "name": "leg_h_r_upper",
+   "rect": [
+    420,
+    485,
+    125,
+    73
+   ],
+   "pivot": [
+    440.0,
+    540.0
+   ],
+   "parent": "thorax",
+   "z": 6
+  },
+  {
+   "name": "leg_h_r_lower",
+   "rect": [
+    504,
+    474,
+    103,
+    244
+   ],
+   "pivot": [
+    530.0,
+    500.0
+   ],
+   "parent": "leg_h_r_upper",
+   "z": 7
+  },
+  {
+   "name": "polen_l",
+   "rect": [
+    197,
+    564,
+    62,
+    72
+   ],
+   "pivot": [
+    232.0,
+    560.0
+   ],
+   "parent": "leg_h_l_lower",
+   "z": 9
+  },
+  {
+   "name": "polen_r",
+   "rect": [
+    541,
+    564,
+    62,
+    72
+   ],
+   "pivot": [
+    568.0,
+    560.0
+   ],
+   "parent": "leg_h_r_lower",
+   "z": 9
+  },
+  {
+   "name": "bolsa",
+   "rect": [
+    173,
+    506,
+    171,
+    246
+   ],
+   "pivot": [
+    330.0,
+    530.0
+   ],
+   "parent": "thorax",
+   "z": 7,
+   "sheen": 0.3
+  }
+ ],
+ "variants": {}
+}

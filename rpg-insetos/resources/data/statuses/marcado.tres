@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_gukby"]
+
+[resource]
+script = ExtResource("1_gukby")
+id = &"marcado"
+nome = "Marcado"
+descricao = "Recebe 25% a mais de dano."
+cor = Color(0.8784314, 0.3764706, 0.3764706, 1)
+duracao_padrao = 3
+dano_recebido = 1.25
+icone = "marcado"
+tag = &"marcado"

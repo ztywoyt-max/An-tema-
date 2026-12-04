@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AtmosphereProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/atmosphere_profile.gd" id="1_7ly3j"]
+
+[resource]
+script = ExtResource("1_7ly3j")
+id = &"clareira_devorador"
+nome = "Clareira do Sabiá"
+paleta = PackedColorArray(0.34901962, 0.2509804, 0.18039216, 1, 0.60784316, 0.4392157, 0.22745098, 1, 0.8509804, 0.72156864, 0.3372549, 1, 0.9019608, 0.8509804, 0.6313726, 1, 0.47058824, 0.5137255, 0.2901961, 1)
+sol_cor = Color(1, 0.68, 0.4, 1)
+sol_energia = 1.55
+sol_rotacao = Vector3(-20, 62, 0)
+ambiente_cor = Color(0.55, 0.38, 0.3, 1)
+ambiente_energia = 0.5
+ceu_topo = Color(0.62, 0.42, 0.3, 1)
+ceu_horizonte = Color(1, 0.72, 0.42, 1)
+nevoa_cor = Color(0.9, 0.6, 0.36, 1)
+nevoa_densidade = 0.015
+glow_intensidade = 1.25
+tom = Color(1, 0.75, 0.5, 0.1)
+reflexo = Color(1, 0.68, 0.3, 0.9)
+sombra = Color(0.28, 0.12, 0.2, 0.8)
+recorte = Color(1, 0.7, 0.4, 0.75)
+saturacao = 1.08
+contraste = 1.15
+temperatura = 0.4
+influencia_luz = 0.7
+particulas = &"penas"
+ambiencia = &"clareira"

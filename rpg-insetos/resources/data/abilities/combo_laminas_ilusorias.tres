@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_0fg3y"]
+[ext_resource type="Resource" path="res://resources/data/statuses/ilusao.tres" id="2_xu32l"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_34hjt"]
+
+[sub_resource type="Resource" id="Resource_ktlq2"]
+script = ExtResource("1_0fg3y")
+kind = 3
+status = ExtResource("2_xu32l")
+duration = 2
+chance = 0.6
+
+[resource]
+script = ExtResource("3_34hjt")
+id = &"combo_laminas_ilusorias"
+nome = "Dança das Lâminas Ilusórias"
+descricao = "Aurélia multiplica a imagem de Quina: quatro cortes em todos os inimigos, que podem ficar Iludidos."
+kind = 4
+target = 1
+damage_type = 1
+power = 46.0
+hits = 4
+posture_power = 12.0
+effects = Array[ExtResource("1_0fg3y")]([SubResource("Resource_ktlq2")])
+reaches_air = true
+animation = &"skill"
+vfx = &"combo_ilusao"
+sfx = &"combo"
+camera = &"combo"
+icon = "combo_laminas_ilusorias"

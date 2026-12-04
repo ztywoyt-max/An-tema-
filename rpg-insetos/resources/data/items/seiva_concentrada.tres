@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_iduog"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_ti8wg"]
+
+[sub_resource type="Resource" id="Resource_3ptm7"]
+script = ExtResource("1_iduog")
+kind = 7
+value = 30.0
+
+[resource]
+script = ExtResource("2_ti8wg")
+id = &"seiva_concentrada"
+nome = "Seiva Concentrada"
+descricao = "Recupera 30 de energia."
+preco = 18
+icone = "seiva_concentrada"
+cor = Color(0.7529412, 0.47843137, 0.16470589, 1)
+efeitos = Array[ExtResource("1_iduog")]([SubResource("Resource_3ptm7")])
+uso_em_campo = true

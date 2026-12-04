@@ -1,0 +1,37 @@
+{
+ "id": "cogumelo_luz",
+ "size": [
+  520,
+  580
+ ],
+ "origin": [
+  260.0,
+  560
+ ],
+ "ppu": 160.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    520,
+    580
+   ],
+   "pivot": [
+    260.0,
+    560.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.5,
+   "emission": 1.2,
+   "emission_color": [
+    0.7,
+    1.0,
+    0.6
+   ]
+  }
+ ],
+ "variants": {}
+}

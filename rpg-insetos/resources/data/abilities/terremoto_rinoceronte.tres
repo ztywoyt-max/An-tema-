@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_24rbc"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_io2mt"]
+
+[sub_resource type="Resource" id="Resource_ttxon"]
+script = ExtResource("1_24rbc")
+kind = 8
+value = 0.3
+
+[resource]
+script = ExtResource("2_io2mt")
+id = &"terremoto_rinoceronte"
+nome = "Terremoto do Rinoceronte"
+descricao = "SUPREMA. Tarumã ergue o mundo com o chifre e o devolve ao chão. Atinge todos os inimigos em solo e os atrasa."
+kind = 3
+target = 1
+power = 230.0
+posture_power = 85.0
+effects = Array[ExtResource("1_24rbc")]([SubResource("Resource_ttxon")])
+only_ground = true
+animation = &"fury"
+vfx = &"terremoto"
+sfx = &"terremoto"
+camera = &"supreme"
+icon = "terremoto_rinoceronte"

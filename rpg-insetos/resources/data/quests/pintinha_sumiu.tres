@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="1_oqusq"]
+
+[resource]
+script = ExtResource("1_oqusq")
+id = &"pintinha_sumiu"
+nome = "Pintinha Sumiu"
+descricao = "Pintinha, a joaninha mais nova da vila, foi brincar perto das raízes e não voltou."
+etapas = PackedStringArray("Procure Pintinha perto da Trilha das Raízes.", "Conte a Dona Sete-Pintas que Pintinha está bem.")
+recompensa_xp = 60
+recompensa_seiva = 25
+recompensa_itens = {
+&"tarsos_de_cera": 1
+}
+principal = false

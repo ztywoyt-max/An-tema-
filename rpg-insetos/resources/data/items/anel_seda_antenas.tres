@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_ibu3l"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_gubpq"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_owagb"]
+
+[sub_resource type="Resource" id="Resource_j0sh4"]
+script = ExtResource("1_ibu3l")
+energia = 8.0
+precisao = 3.0
+
+[resource]
+script = ExtResource("3_owagb")
+id = &"anel_seda_antenas"
+nome = "Anéis de Seda"
+descricao = "Anéis de seda trançada nas antenas: sentidos mais aguçados."
+kind = 1
+preco = 70
+icone = "anel_seda_antenas"
+cor = Color(0.95686275, 0.9411765, 0.8784314, 1)
+slot = &"cabeca"
+anatomia_req = Array[StringName]([&"antenas"])
+bonus = SubResource("Resource_j0sh4")

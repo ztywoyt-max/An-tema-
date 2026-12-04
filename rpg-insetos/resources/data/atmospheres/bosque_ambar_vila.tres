@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AtmosphereProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/atmosphere_profile.gd" id="1_tjxmw"]
+
+[resource]
+script = ExtResource("1_tjxmw")
+id = &"bosque_ambar_vila"
+nome = "Vila do Toco"
+paleta = PackedColorArray(0.34901962, 0.2509804, 0.18039216, 1, 0.60784316, 0.4392157, 0.22745098, 1, 0.8509804, 0.72156864, 0.3372549, 1, 0.9019608, 0.8509804, 0.6313726, 1, 0.47058824, 0.5137255, 0.2901961, 1)
+sol_cor = Color(1, 0.8, 0.52, 1)
+sol_rotacao = Vector3(-30, 50, 0)
+ambiente_cor = Color(0.66, 0.5, 0.36, 1)
+ambiente_energia = 0.62
+ceu_topo = Color(0.8, 0.62, 0.38, 1)
+ceu_horizonte = Color(0.98, 0.86, 0.62, 1)
+nevoa_cor = Color(0.9, 0.72, 0.46, 1)
+glow_intensidade = 1.0
+tom = Color(1, 0.86, 0.62, 0.1)
+reflexo = Color(1, 0.78, 0.4, 0.8)
+sombra = Color(0.4, 0.24, 0.26, 0.65)
+recorte = Color(1, 0.82, 0.5, 0.6)
+temperatura = 0.35
+influencia_luz = 0.65
+ambiencia = &"vila"

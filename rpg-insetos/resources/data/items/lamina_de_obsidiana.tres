@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_ng3jh"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_s72px"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_yn86b"]
+
+[sub_resource type="Resource" id="Resource_tb7rs"]
+script = ExtResource("1_ng3jh")
+forca = 6.0
+precisao = 2.0
+
+[resource]
+script = ExtResource("3_yn86b")
+id = &"lamina_de_obsidiana"
+nome = "Lâminas de Obsidiana"
+descricao = "Obsidiana lascada, afiada a ponto de cortar luz."
+kind = 1
+preco = 150
+icone = "lamina_de_obsidiana"
+cor = Color(0.22745098, 0.1882353, 0.2509804, 1)
+slot = &"membros"
+anatomia_req = Array[StringName]([&"patas_raptoriais"])
+bonus = SubResource("Resource_tb7rs")
+passiva = &"critico_extra"
+passiva_descricao = "+10% de chance de crítico."

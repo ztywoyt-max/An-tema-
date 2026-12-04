@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_q1chu"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_j22aj"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_hfs4w"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="4_r286b"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="5_ck8vu"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="6_sq4o7"]
+
+[sub_resource type="Resource" id="Resource_88tt5"]
+script = ExtResource("2_j22aj")
+vitalidade = 80.0
+energia = 55.0
+forca = 8.0
+defesa = 9.0
+agilidade = 12.0
+precisao = 13.0
+resistencia = 13.0
+potencia = 15.0
+postura = 42.0
+
+[sub_resource type="Resource" id="Resource_qsvkr"]
+script = ExtResource("2_j22aj")
+vitalidade = 9.0
+energia = 3.0
+forca = 1.2
+defesa = 1.1
+agilidade = 1.0
+precisao = 1.0
+resistencia = 1.0
+potencia = 1.2
+postura = 3.0
+
+[sub_resource type="Resource" id="Resource_utn2y"]
+script = ExtResource("2_j22aj")
+
+[sub_resource type="Resource" id="Resource_g7va8"]
+script = ExtResource("4_r286b")
+id = &"vaga_lume_l0"
+nome = "Photinus"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_utn2y")
+
+[sub_resource type="Resource" id="Resource_6vm3q"]
+script = ExtResource("2_j22aj")
+
+[sub_resource type="Resource" id="Resource_xrltk"]
+script = ExtResource("4_r286b")
+id = &"vaga_lume_l1"
+nome = "Pyrophorus (tec-tec)"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_6vm3q")
+
+[sub_resource type="Resource" id="Resource_yoxbd"]
+script = ExtResource("2_j22aj")
+
+[sub_resource type="Resource" id="Resource_3igga"]
+script = ExtResource("4_r286b")
+id = &"vaga_lume_l2"
+nome = "Lampyris"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_yoxbd")
+
+[resource]
+script = ExtResource("6_sq4o7")
+id = &"vaga_lume"
+nome = "Vaga-lume"
+descricao = "Armazena Luz para curar, cegar e iluminar fraquezas."
+cultura = "Pequenas comunidades que conversam em pulsos de luz; temem a noite sem estrelas."
+papel = "Suporte / revelação"
+base = SubResource("Resource_88tt5")
+crescimento = SubResource("Resource_qsvkr")
+recurso_id = &"luminescência"
+recurso_nome = "Luminescência"
+recurso_descricao = "Armazena Luz para curar, cegar e iluminar fraquezas."
+linhagens = Array[ExtResource("4_r286b")]([SubResource("Resource_g7va8"), SubResource("Resource_xrltk"), SubResource("Resource_3igga")])
+limitacoes = "Luz forte revela também o próprio vaga-lume."
+exploracao_habilidade = &"iluminar"
+exploracao_nome = "Iluminar"

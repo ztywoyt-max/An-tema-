@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_xfe1g"]
+[ext_resource type="Resource" path="res://resources/data/statuses/marcado.tres" id="2_82sxh"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_fmxx8"]
+
+[sub_resource type="Resource" id="Resource_5jmr0"]
+script = ExtResource("1_xfe1g")
+kind = 3
+status = ExtResource("2_82sxh")
+duration = 3
+
+[resource]
+script = ExtResource("3_fmxx8")
+id = &"combo_bigorna_lamina"
+nome = "Bigorna e Lâmina"
+descricao = "Tarumã prende o alvo com o chifre e Quina corta o ponto exposto. Dano de postura enorme e Marca."
+kind = 4
+damage_type = 1
+power = 260.0
+posture_power = 95.0
+effects = Array[ExtResource("1_xfe1g")]([SubResource("Resource_5jmr0")])
+animation = &"skill"
+vfx = &"combo_bigorna"
+sfx = &"combo"
+camera = &"combo"
+icon = "combo_bigorna_lamina"

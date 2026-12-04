@@ -1,0 +1,227 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_02w0j"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_60xvr"]
+[ext_resource type="Resource" path="res://resources/data/abilities/contragolpe_carapaca.tres" id="3_u86pl"]
+[ext_resource type="Resource" path="res://resources/data/abilities/estalo_elitros.tres" id="4_rhcmt"]
+[ext_resource type="Resource" path="res://resources/data/abilities/besouro_basico.tres" id="5_jvemr"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="6_36vm2"]
+[ext_resource type="Resource" path="res://resources/data/abilities/investida_chifre.tres" id="7_wrj03"]
+[ext_resource type="Resource" path="res://resources/data/abilities/muralha_quitina.tres" id="8_hpaxw"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="9_xumeh"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="10_u8co5"]
+[ext_resource type="Resource" path="res://resources/data/abilities/ariete_coroado.tres" id="11_kkie6"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="12_puijn"]
+[ext_resource type="Resource" path="res://resources/data/abilities/terremoto_rinoceronte.tres" id="13_eethb"]
+
+[sub_resource type="Resource" id="Resource_0h8g7"]
+script = ExtResource("2_60xvr")
+defesa = 3.0
+
+[sub_resource type="Resource" id="Resource_v1fg8"]
+script = ExtResource("1_02w0j")
+id = &"b_quitina_densa"
+nome = "Quitina Densa"
+descricao = "Defesa +3."
+bonus = SubResource("Resource_0h8g7")
+
+[sub_resource type="Resource" id="Resource_04xp8"]
+script = ExtResource("1_02w0j")
+id = &"b_contragolpe"
+nome = "Contragolpe Blindado"
+descricao = "Aprende Contragolpe Blindado."
+requisitos = Array[StringName]([&"b_quitina_densa"])
+habilidade = ExtResource("3_u86pl")
+posicao = Vector2(-1, 1)
+
+[sub_resource type="Resource" id="Resource_btx1n"]
+script = ExtResource("1_02w0j")
+id = &"b_carapaca_viva"
+nome = "Carapaça Viva"
+descricao = "Ganha 10 de Carapaça no início de cada turno."
+requisitos = Array[StringName]([&"b_quitina_densa"])
+passiva = &"carapaca_viva"
+posicao = Vector2(1, 1)
+
+[sub_resource type="Resource" id="Resource_b5g7d"]
+script = ExtResource("2_60xvr")
+forca = 3.0
+
+[sub_resource type="Resource" id="Resource_mm2hu"]
+script = ExtResource("1_02w0j")
+id = &"b_chifre_afiado"
+nome = "Chifre Afiado"
+descricao = "Força +3."
+bonus = SubResource("Resource_b5g7d")
+posicao = Vector2(2, 0)
+
+[sub_resource type="Resource" id="Resource_e0udq"]
+script = ExtResource("1_02w0j")
+id = &"b_peso_rinoceronte"
+nome = "Peso do Rinoceronte"
+descricao = "+25% de dano de postura."
+custo = 2
+requisitos = Array[StringName]([&"b_chifre_afiado"])
+passiva = &"postura_pesada"
+posicao = Vector2(2, 1)
+
+[sub_resource type="Resource" id="Resource_dhpqp"]
+script = ExtResource("2_60xvr")
+vitalidade = 25.0
+postura = 20.0
+
+[sub_resource type="Resource" id="Resource_ipnwr"]
+script = ExtResource("1_02w0j")
+id = &"b_raizes_firmes"
+nome = "Raízes Firmes"
+descricao = "Vitalidade +25 e Postura +20."
+custo = 2
+requisitos = Array[StringName]([&"b_carapaca_viva"])
+bonus = SubResource("Resource_dhpqp")
+posicao = Vector2(1, 2)
+
+[sub_resource type="Resource" id="Resource_o5lf3"]
+script = ExtResource("1_02w0j")
+id = &"b_estalo"
+nome = "Estalo dos Élitros"
+descricao = "Aprende Estalo dos Élitros."
+custo = 2
+requisitos = Array[StringName]([&"b_contragolpe"])
+habilidade = ExtResource("4_rhcmt")
+posicao = Vector2(-1, 2)
+
+[sub_resource type="Resource" id="Resource_sxbgg"]
+script = ExtResource("2_60xvr")
+vitalidade = 118.0
+energia = 40.0
+forca = 15.0
+defesa = 16.0
+agilidade = 8.0
+precisao = 10.0
+resistencia = 11.0
+potencia = 7.0
+postura = 70.0
+
+[sub_resource type="Resource" id="Resource_jvfgk"]
+script = ExtResource("2_60xvr")
+vitalidade = 12.0
+energia = 2.5
+forca = 1.6
+defesa = 1.6
+agilidade = 0.6
+precisao = 0.8
+resistencia = 1.1
+potencia = 0.6
+postura = 4.0
+
+[sub_resource type="Resource" id="Resource_6xv2l"]
+script = ExtResource("2_60xvr")
+forca = 2.0
+postura = 10.0
+
+[sub_resource type="Resource" id="Resource_ts2ac"]
+script = ExtResource("2_60xvr")
+forca = 5.0
+defesa = 3.0
+postura = 25.0
+
+[sub_resource type="Resource" id="Resource_ts6vh"]
+script = ExtResource("10_u8co5")
+id = &"chifre_coroado"
+nome = "Chifre Coroado"
+descricao = "O chifre cresce e ganha dentes de quitina."
+nivel_req = 6
+bonus = SubResource("Resource_ts2ac")
+habilidades_novas = Array[ExtResource("6_36vm2")]([ExtResource("11_kkie6")])
+variante_visual = "evo"
+mudanca_fisica = "Chifre torácico 28% maior, com três dentes serrilhados; pronto para o Aríete Coroado."
+
+[sub_resource type="Resource" id="Resource_w2i4q"]
+script = ExtResource("9_xumeh")
+id = &"rinoceronte"
+nome = "Besouro-rinoceronte"
+descricao = "Chifre torácico longo, força bruta e quebra de postura."
+bonus = SubResource("Resource_6xv2l")
+evolucoes = Array[ExtResource("10_u8co5")]([SubResource("Resource_ts6vh")])
+implementada = true
+
+[sub_resource type="Resource" id="Resource_vt8p1"]
+script = ExtResource("2_60xvr")
+precisao = 3.0
+
+[sub_resource type="Resource" id="Resource_0evpk"]
+script = ExtResource("9_xumeh")
+id = &"veado"
+nome = "Besouro-veado"
+descricao = "Mandíbulas em pinça: agarra e imobiliza. (Prevista)"
+bonus = SubResource("Resource_vt8p1")
+
+[sub_resource type="Resource" id="Resource_jmggb"]
+script = ExtResource("2_60xvr")
+potencia = 4.0
+
+[sub_resource type="Resource" id="Resource_5yknv"]
+script = ExtResource("9_xumeh")
+id = &"bombardeiro"
+nome = "Besouro-bombardeiro"
+descricao = "Jato químico fervente pelo abdômen. (Prevista)"
+bonus = SubResource("Resource_jmggb")
+
+[sub_resource type="Resource" id="Resource_up34k"]
+script = ExtResource("2_60xvr")
+resistencia = 4.0
+
+[sub_resource type="Resource" id="Resource_b5864"]
+script = ExtResource("9_xumeh")
+id = &"joia"
+nome = "Besouro-joia"
+descricao = "Élitros metálicos que refletem luz e magia. (Prevista)"
+bonus = SubResource("Resource_up34k")
+
+[sub_resource type="Resource" id="Resource_hbsfc"]
+script = ExtResource("2_60xvr")
+vitalidade = 20.0
+
+[sub_resource type="Resource" id="Resource_ehexm"]
+script = ExtResource("9_xumeh")
+id = &"rolador"
+nome = "Besouro-rolador"
+descricao = "Rola esferas maiores que si: terreno e defesa. (Prevista)"
+bonus = SubResource("Resource_hbsfc")
+
+[resource]
+script = ExtResource("12_puijn")
+id = &"besouro"
+nome = "Besouro"
+nome_personagem = "Tarumã"
+descricao = "Besouro-rinoceronte de carapaça esmeralda. Lento para começar, impossível de parar. Protege o grupo e quebra a postura de criaturas muito maiores."
+cultura = "Os besouros vivem em casas escavadas sob raízes antigas. Medem a honra pelas marcas na carapaça: cada arranhão é uma história contada nas noites de chuva. Falam pouco e cumprem tudo."
+papel = "Guardião / quebra-postura"
+jogavel = true
+base = SubResource("Resource_sxbgg")
+crescimento = SubResource("Resource_jvfgk")
+recurso_id = &"carapaca"
+recurso_nome = "Carapaça"
+recurso_descricao = "Acumula ao golpear, defender, aparar e ao ser atingido. Acima de 60, Tarumã recebe 15% menos dano. Alimenta o Contragolpe Blindado."
+ataque_basico = ExtResource("5_jvemr")
+habilidades_iniciais = Array[ExtResource("6_36vm2")]([ExtResource("7_wrj03"), ExtResource("8_hpaxw")])
+suprema = ExtResource("13_eethb")
+arvore = Array[ExtResource("1_02w0j")]([SubResource("Resource_v1fg8"), SubResource("Resource_04xp8"), SubResource("Resource_btx1n"), SubResource("Resource_mm2hu"), SubResource("Resource_e0udq"), SubResource("Resource_ipnwr"), SubResource("Resource_o5lf3")])
+linhagens = Array[ExtResource("9_xumeh")]([SubResource("Resource_w2i4q"), SubResource("Resource_0evpk"), SubResource("Resource_5yknv"), SubResource("Resource_b5864"), SubResource("Resource_ehexm")])
+slots_equipamento = Array[StringName]([&"cabeca", &"dorso", &"membros", &"amuleto"])
+anatomia_tags = Array[StringName]([&"chifre", &"elitros", &"antenas", &"tarsos_robustos", &"mandibulas"])
+tags = Array[StringName]([&"solo", &"blindado"])
+limitacoes = "Lento: age menos vezes. Habilidades de solo não alcançam inimigos no ar. Pouca Potência especial."
+afinidades = {
+0: 0.8,
+1: 0.85,
+3: 1.15,
+5: 1.2
+}
+exploracao_habilidade = &"quebrar"
+exploracao_nome = "Investida"
+exploracao_descricao = "Derruba cascas, gravetos e paredes de terra que bloqueiam passagens."
+rig_costas = "res://assets/art/characters/besouro/costas"
+familia_anim = "besouro"
+cor_tema = Color(0.37254903, 0.7490196, 0.41568628, 1)
+retrato = "besouro"

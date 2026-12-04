@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_vg8ls"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_em6r0"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_qnisn"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="4_i183a"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="5_4ev2o"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="6_irbeu"]
+
+[sub_resource type="Resource" id="Resource_3p0nw"]
+script = ExtResource("2_em6r0")
+vitalidade = 86.0
+energia = 48.0
+forca = 15.0
+defesa = 10.0
+agilidade = 15.0
+precisao = 14.0
+resistencia = 9.0
+potencia = 12.0
+postura = 48.0
+
+[sub_resource type="Resource" id="Resource_hr8cw"]
+script = ExtResource("2_em6r0")
+vitalidade = 9.0
+energia = 3.0
+forca = 1.2
+defesa = 1.1
+agilidade = 1.0
+precisao = 1.0
+resistencia = 1.0
+potencia = 1.2
+postura = 3.0
+
+[sub_resource type="Resource" id="Resource_uaj3e"]
+script = ExtResource("2_em6r0")
+
+[sub_resource type="Resource" id="Resource_kjcmv"]
+script = ExtResource("4_i183a")
+id = &"vespa_l0"
+nome = "Marimbondo"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_uaj3e")
+
+[sub_resource type="Resource" id="Resource_o2oju"]
+script = ExtResource("2_em6r0")
+
+[sub_resource type="Resource" id="Resource_64cxe"]
+script = ExtResource("4_i183a")
+id = &"vespa_l1"
+nome = "Vespa-caçadora"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_o2oju")
+
+[sub_resource type="Resource" id="Resource_jbd8x"]
+script = ExtResource("2_em6r0")
+
+[sub_resource type="Resource" id="Resource_kp4h6"]
+script = ExtResource("4_i183a")
+id = &"vespa_l2"
+nome = "Vespa-oleira"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_jbd8x")
+
+[resource]
+script = ExtResource("6_irbeu")
+id = &"vespa"
+nome = "Vespa"
+descricao = "Acumula toxinas e as detona em alvos envenenados."
+cultura = "Sociedades militares de papel mastigado; reputação temida, honra rígida."
+papel = "Dano contínuo / execução"
+base = SubResource("Resource_3p0nw")
+crescimento = SubResource("Resource_hr8cw")
+recurso_id = &"toxicidade"
+recurso_nome = "Toxicidade"
+recurso_descricao = "Acumula toxinas e as detona em alvos envenenados."
+linhagens = Array[ExtResource("4_i183a")]([SubResource("Resource_kjcmv"), SubResource("Resource_64cxe"), SubResource("Resource_kp4h6")])
+limitacoes = "Pouca defesa; precisa preparar o veneno antes de detonar."
+exploracao_habilidade = &"ferroar"
+exploracao_nome = "Ferrão"

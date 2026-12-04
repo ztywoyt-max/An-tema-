@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/data/abilities/combo_tambor_guerra.tres" id="1_8cule"]
+[ext_resource type="Script" path="res://scripts/data/synergy_data.gd" id="2_vlk8v"]
+
+[resource]
+script = ExtResource("2_vlk8v")
+id = &"tambor_de_guerra"
+nome = "Tambor de Guerra"
+descricao = "(Prevista: Cigarra + Besouro) Ressonância na carapaça atordoa todos."
+especie_a = &"cigarra"
+especie_b = &"besouro"
+habilidade = ExtResource("1_8cule")
+implementada = false

@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_bsdro"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_uvmdi"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_2vf7a"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="4_nb2pg"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="5_ho6aq"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="6_f275p"]
+
+[sub_resource type="Resource" id="Resource_oc6tv"]
+script = ExtResource("2_uvmdi")
+vitalidade = 80.0
+energia = 60.0
+forca = 7.0
+defesa = 9.0
+agilidade = 13.0
+precisao = 12.0
+resistencia = 15.0
+potencia = 16.0
+postura = 45.0
+
+[sub_resource type="Resource" id="Resource_rsp5d"]
+script = ExtResource("2_uvmdi")
+vitalidade = 9.0
+energia = 3.0
+forca = 1.2
+defesa = 1.1
+agilidade = 1.0
+precisao = 1.0
+resistencia = 1.0
+potencia = 1.2
+postura = 3.0
+
+[sub_resource type="Resource" id="Resource_ob4s5"]
+script = ExtResource("2_uvmdi")
+
+[sub_resource type="Resource" id="Resource_rbopv"]
+script = ExtResource("4_nb2pg")
+id = &"mariposa_l0"
+nome = "Mariposa-atlas"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_ob4s5")
+
+[sub_resource type="Resource" id="Resource_lqjbr"]
+script = ExtResource("2_uvmdi")
+
+[sub_resource type="Resource" id="Resource_rbk05"]
+script = ExtResource("4_nb2pg")
+id = &"mariposa_l1"
+nome = "Mariposa-lua"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_lqjbr")
+
+[sub_resource type="Resource" id="Resource_38ooe"]
+script = ExtResource("2_uvmdi")
+
+[sub_resource type="Resource" id="Resource_r830x"]
+script = ExtResource("4_nb2pg")
+id = &"mariposa_l2"
+nome = "Esfinge"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_38ooe")
+
+[resource]
+script = ExtResource("6_f275p")
+id = &"mariposa"
+nome = "Mariposa"
+descricao = "Fica mais forte perto de fontes de luz; drena luz dos inimigos."
+cultura = "Povo noturno e místico, guardião de lanternas e segredos."
+papel = "Controle / dano noturno"
+base = SubResource("Resource_oc6tv")
+crescimento = SubResource("Resource_rsp5d")
+recurso_id = &"fototropismo"
+recurso_nome = "Fototropismo"
+recurso_descricao = "Fica mais forte perto de fontes de luz; drena luz dos inimigos."
+linhagens = Array[ExtResource("4_nb2pg")]([SubResource("Resource_rbopv"), SubResource("Resource_rbk05"), SubResource("Resource_r830x")])
+limitacoes = "Enfraquece em locais muito escuros sem fontes de luz."
+exploracao_habilidade = &"atrair"
+exploracao_nome = "Atração"

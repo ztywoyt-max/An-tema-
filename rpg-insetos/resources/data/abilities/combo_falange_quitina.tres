@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_0xa31"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_qapbf"]
+
+[sub_resource type="Resource" id="Resource_x4krv"]
+script = ExtResource("1_0xa31")
+kind = 5
+value = 35.0
+
+[resource]
+script = ExtResource("2_qapbf")
+id = &"combo_falange_quitina"
+nome = "Falange de Quitina"
+descricao = "(Prevista: Formiga + Besouro) Muralha em formação: escudo e contra-ataque."
+kind = 4
+target = 3
+damage_type = 7
+power = 0.0
+effects = Array[ExtResource("1_0xa31")]([SubResource("Resource_x4krv")])
+icon = "combo_falange_quitina"

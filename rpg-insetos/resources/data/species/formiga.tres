@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_vijgy"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_5pk54"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_hak2g"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="4_4blud"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="5_uvxgg"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="6_jgk25"]
+
+[sub_resource type="Resource" id="Resource_i1ir8"]
+script = ExtResource("2_5pk54")
+vitalidade = 90.0
+energia = 45.0
+forca = 13.0
+defesa = 13.0
+agilidade = 12.0
+precisao = 12.0
+resistencia = 10.0
+potencia = 10.0
+postura = 55.0
+
+[sub_resource type="Resource" id="Resource_paqk7"]
+script = ExtResource("2_5pk54")
+vitalidade = 9.0
+energia = 3.0
+forca = 1.2
+defesa = 1.1
+agilidade = 1.0
+precisao = 1.0
+resistencia = 1.0
+potencia = 1.2
+postura = 3.0
+
+[sub_resource type="Resource" id="Resource_2tu1v"]
+script = ExtResource("2_5pk54")
+
+[sub_resource type="Resource" id="Resource_njquc"]
+script = ExtResource("4_4blud")
+id = &"formiga_l0"
+nome = "Formiga-cortadeira"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_2tu1v")
+
+[sub_resource type="Resource" id="Resource_cd4xt"]
+script = ExtResource("2_5pk54")
+
+[sub_resource type="Resource" id="Resource_5ivnx"]
+script = ExtResource("4_4blud")
+id = &"formiga_l1"
+nome = "Formiga-de-fogo"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_cd4xt")
+
+[sub_resource type="Resource" id="Resource_lo0wr"]
+script = ExtResource("2_5pk54")
+
+[sub_resource type="Resource" id="Resource_u6bli"]
+script = ExtResource("4_4blud")
+id = &"formiga_l2"
+nome = "Formiga-tecelã"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_lo0wr")
+
+[resource]
+script = ExtResource("6_jgk25")
+id = &"formiga"
+nome = "Formiga"
+descricao = "Marca alvos e aliados com trilhas químicas que coordenam o grupo."
+cultura = "Colônias imensas com castas; cada formiga fala pelo cheiro antes de falar pela boca."
+papel = "Coordenação / controle"
+base = SubResource("Resource_i1ir8")
+crescimento = SubResource("Resource_paqk7")
+recurso_id = &"feromônios"
+recurso_nome = "Feromônios"
+recurso_descricao = "Marca alvos e aliados com trilhas químicas que coordenam o grupo."
+linhagens = Array[ExtResource("4_4blud")]([SubResource("Resource_njquc"), SubResource("Resource_5ivnx"), SubResource("Resource_u6bli")])
+limitacoes = "Sozinha é fraca: os feromônios dependem de aliados em campo."
+exploracao_habilidade = &"trilha"
+exploracao_nome = "Trilha de Feromônio"

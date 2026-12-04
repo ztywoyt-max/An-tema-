@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_qdqxq"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_1h5db"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_winfx"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="4_bcuad"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="5_yq5ov"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="6_cedgt"]
+
+[sub_resource type="Resource" id="Resource_8767f"]
+script = ExtResource("2_1h5db")
+vitalidade = 110.0
+energia = 40.0
+forca = 9.0
+defesa = 12.0
+agilidade = 6.0
+precisao = 10.0
+resistencia = 13.0
+potencia = 11.0
+postura = 60.0
+
+[sub_resource type="Resource" id="Resource_q5knf"]
+script = ExtResource("2_1h5db")
+vitalidade = 9.0
+energia = 3.0
+forca = 1.2
+defesa = 1.1
+agilidade = 1.0
+precisao = 1.0
+resistencia = 1.0
+potencia = 1.2
+postura = 3.0
+
+[sub_resource type="Resource" id="Resource_7jlee"]
+script = ExtResource("2_1h5db")
+
+[sub_resource type="Resource" id="Resource_1vo7g"]
+script = ExtResource("4_bcuad")
+id = &"lagarta_l0"
+nome = "Lagarta-de-fogo"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_7jlee")
+
+[sub_resource type="Resource" id="Resource_hsnfl"]
+script = ExtResource("2_1h5db")
+
+[sub_resource type="Resource" id="Resource_4tfj5"]
+script = ExtResource("4_bcuad")
+id = &"lagarta_l1"
+nome = "Mandarová"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_hsnfl")
+
+[sub_resource type="Resource" id="Resource_t3uc3"]
+script = ExtResource("2_1h5db")
+
+[sub_resource type="Resource" id="Resource_eanmh"]
+script = ExtResource("4_bcuad")
+id = &"lagarta_l2"
+nome = "Lagarta-mede-palmos"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_t3uc3")
+
+[resource]
+script = ExtResource("6_cedgt")
+id = &"lagarta"
+nome = "Lagarta"
+descricao = "Acumula Seda e, ao completar o casulo, pode se transformar em outra espécie."
+cultura = "Nômades vagarosas que tecem pontes de seda entre galhos; respeitadas como 'as que ainda vão ser'."
+papel = "Resistência / transformação"
+base = SubResource("Resource_8767f")
+crescimento = SubResource("Resource_q5knf")
+recurso_id = &"metamorfose"
+recurso_nome = "Metamorfose"
+recurso_descricao = "Acumula Seda e, ao completar o casulo, pode se transformar em outra espécie."
+linhagens = Array[ExtResource("4_bcuad")]([SubResource("Resource_1vo7g"), SubResource("Resource_4tfj5"), SubResource("Resource_eanmh")])
+limitacoes = "Lenta e de alcance curto antes da metamorfose."
+exploracao_habilidade = &"fiar"
+exploracao_nome = "Ponte de Seda"

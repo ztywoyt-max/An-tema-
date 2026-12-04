@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_d7q0p"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_4o524"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_nki02"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="4_oiqtv"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="5_mxn46"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="6_4poih"]
+
+[sub_resource type="Resource" id="Resource_vcr5w"]
+script = ExtResource("2_4o524")
+vitalidade = 78.0
+energia = 48.0
+forca = 14.0
+defesa = 8.0
+agilidade = 20.0
+precisao = 16.0
+resistencia = 8.0
+potencia = 9.0
+postura = 40.0
+
+[sub_resource type="Resource" id="Resource_611g6"]
+script = ExtResource("2_4o524")
+vitalidade = 9.0
+energia = 3.0
+forca = 1.2
+defesa = 1.1
+agilidade = 1.0
+precisao = 1.0
+resistencia = 1.0
+potencia = 1.2
+postura = 3.0
+
+[sub_resource type="Resource" id="Resource_m1qgo"]
+script = ExtResource("2_4o524")
+
+[sub_resource type="Resource" id="Resource_m17o1"]
+script = ExtResource("4_oiqtv")
+id = &"libelula_l0"
+nome = "Libélula-imperador"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_m1qgo")
+
+[sub_resource type="Resource" id="Resource_vjht3"]
+script = ExtResource("2_4o524")
+
+[sub_resource type="Resource" id="Resource_geqvm"]
+script = ExtResource("4_oiqtv")
+id = &"libelula_l1"
+nome = "Donzelinha"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_vjht3")
+
+[sub_resource type="Resource" id="Resource_1yvhx"]
+script = ExtResource("2_4o524")
+
+[sub_resource type="Resource" id="Resource_rn47j"]
+script = ExtResource("4_oiqtv")
+id = &"libelula_l2"
+nome = "Libélula-rubi"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_1yvhx")
+
+[resource]
+script = ExtResource("6_4poih")
+id = &"libelula"
+nome = "Libélula"
+descricao = "Acumula Impulso para agir várias vezes seguidas."
+cultura = "Patrulheiras dos lagos; vivem pouco no ar e muito na água, quando ninfas."
+papel = "Velocidade / caça aérea"
+base = SubResource("Resource_vcr5w")
+crescimento = SubResource("Resource_611g6")
+recurso_id = &"impulso"
+recurso_nome = "Impulso"
+recurso_descricao = "Acumula Impulso para agir várias vezes seguidas."
+linhagens = Array[ExtResource("4_oiqtv")]([SubResource("Resource_m17o1"), SubResource("Resource_geqvm"), SubResource("Resource_rn47j")])
+limitacoes = "Frágil e dependente de Impulso; perde força em ambientes fechados."
+exploracao_habilidade = &"voo_rasante"
+exploracao_nome = "Voo Rasante"

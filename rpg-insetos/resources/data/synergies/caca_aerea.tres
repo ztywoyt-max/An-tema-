@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/data/abilities/combo_caca_aerea.tres" id="1_r8ybu"]
+[ext_resource type="Script" path="res://scripts/data/synergy_data.gd" id="2_bxeru"]
+
+[resource]
+script = ExtResource("2_bxeru")
+id = &"caca_aerea"
+nome = "Caça Aérea"
+descricao = "(Prevista: Libélula + Louva-a-deus) Agarra o alvo no ar e o entrega às lâminas."
+especie_a = &"libelula"
+especie_b = &"louva_deus"
+habilidade = ExtResource("1_r8ybu")
+implementada = false

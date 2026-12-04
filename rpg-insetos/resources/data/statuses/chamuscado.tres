@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_6m68q"]
+
+[resource]
+script = ExtResource("1_6m68q")
+id = &"chamuscado"
+nome = "Chamuscado"
+descricao = "Escamas em brasa queimam a cada turno."
+cor = Color(1, 0.4392157, 0.2509804, 1)
+max_acumulos = 2
+dano_por_turno = 0.04
+icone = "chamuscado"
+tag = &"chamuscado"

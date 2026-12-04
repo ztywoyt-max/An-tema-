@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_s457q"]
+
+[resource]
+script = ExtResource("1_s457q")
+id = &"cegueira"
+nome = "Ofuscado"
+descricao = "Escamas e luz nos olhos: 35% de chance de errar."
+cor = Color(1, 0.9411765, 0.65882355, 1)
+chance_erro = 0.35
+icone = "cegueira"
+tag = &"cegueira"

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_wnq21"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_0w5c1"]
+
+[sub_resource type="Resource" id="Resource_rh1wq"]
+script = ExtResource("1_wnq21")
+kind = 8
+value = 0.18
+
+[resource]
+script = ExtResource("2_0w5c1")
+id = &"estalo_elitros"
+nome = "Estalo dos Élitros"
+descricao = "Bate os élitros com violência: onda de vibração que atrasa todos os inimigos."
+target = 1
+damage_type = 5
+stat = 1
+power = 70.0
+posture_power = 24.0
+energy_cost = 16
+effects = Array[ExtResource("1_wnq21")]([SubResource("Resource_rh1wq")])
+reaches_air = true
+animation = &"fury"
+vfx = &"onda"
+sfx = &"estalo"
+melee = false
+icon = "estalo_elitros"

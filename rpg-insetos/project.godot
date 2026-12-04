@@ -1,0 +1,127 @@
+; Engine configuration file.
+; Projeto: RPG de turnos dos insetos (título provisório: "Sob a Relva").
+config_version=5
+
+[application]
+
+config/name="Sob a Relva (título provisório)"
+config/description="RPG de aventura por turnos protagonizado por insetos. Vertical slice: Bosque Âmbar."
+config/version="0.1.0"
+run/main_scene="res://scenes/boot/boot.tscn"
+config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0.07, 0.05, 0.035, 1)
+boot_splash/show_image=false
+config/icon="res://icon.svg"
+
+[autoload]
+
+Events="*res://scripts/core/events.gd"
+DB="*res://scripts/core/db.gd"
+Settings="*res://scripts/core/settings.gd"
+GameState="*res://scripts/core/game_state.gd"
+SaveSystem="*res://scripts/core/save_system.gd"
+Atmosphere="*res://scripts/core/atmosphere.gd"
+AudioDirector="*res://scripts/core/audio_director.gd"
+SceneRouter="*res://scripts/core/scene_router.gd"
+Dev="*res://scripts/core/dev.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+window/vsync/vsync_mode=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/oficina/plugin.cfg")
+
+[gui]
+
+theme/custom="res://resources/ui/theme_bosque.tres"
+theme/custom_font="res://assets/fonts/AlegreyaSans-Medium.ttf"
+common/drop_mouse_on_gui_input_disabled=true
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=false
+pointing/emulate_mouse_from_touch=true
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/textos.pt_BR.translation", "res://localization/textos.en.translation")
+locale/fallback="pt_BR"
+
+[physics]
+
+common/physics_ticks_per_second=60
+3d/default_gravity=9.8
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+textures/default_filters/anisotropic_filtering_level=2
+anti_aliasing/quality/msaa_3d=1
+lights_and_shadows/directional_shadow/size=4096
+lights_and_shadows/directional_shadow/size.mobile=2048
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile=1
+environment/defaults/default_clear_color=Color(0.07, 0.05, 0.035, 1)
+shading/overrides/force_vertex_shading.mobile=false
+
+[shader_globals]
+
+atmo_tint={
+"type": "color",
+"value": Color(1, 1, 1, 0)
+}
+atmo_reflect={
+"type": "color",
+"value": Color(1, 0.86, 0.5, 0.8)
+}
+atmo_shadow={
+"type": "color",
+"value": Color(0.35, 0.22, 0.28, 0.7)
+}
+atmo_rim={
+"type": "color",
+"value": Color(1, 0.85, 0.55, 0.5)
+}
+atmo_saturation={
+"type": "float",
+"value": 1.0
+}
+atmo_contrast={
+"type": "float",
+"value": 1.0
+}
+atmo_wetness={
+"type": "float",
+"value": 0.0
+}
+atmo_temperature={
+"type": "float",
+"value": 0.0
+}
+atmo_light_influence={
+"type": "float",
+"value": 0.6
+}
+atmo_glow={
+"type": "color",
+"value": Color(1, 0.8, 0.45, 1)
+}
+atmo_fog={
+"type": "color",
+"value": Color(0.85, 0.66, 0.38, 1)
+}
+atmo_wind={
+"type": "vec4",
+"value": Vector4(1, 0, 0.35, 1.2)
+}

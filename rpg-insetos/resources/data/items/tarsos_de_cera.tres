@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_ebyyr"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_gn2rs"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_2ybky"]
+
+[sub_resource type="Resource" id="Resource_filnp"]
+script = ExtResource("1_ebyyr")
+agilidade = 3.0
+postura = 8.0
+
+[resource]
+script = ExtResource("3_2ybky")
+id = &"tarsos_de_cera"
+nome = "Tarsos de Cera"
+descricao = "Almofadas de cera para os tarsos: passos leves e firmes."
+kind = 1
+preco = 60
+icone = "tarsos_de_cera"
+cor = Color(0.9411765, 0.8784314, 0.627451, 1)
+slot = &"membros"
+anatomia_req = Array[StringName]([&"tarsos_robustos"])
+bonus = SubResource("Resource_filnp")

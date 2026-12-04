@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_dp30d"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_t1uwd"]
+
+[resource]
+script = ExtResource("2_t1uwd")
+id = &"investida_chifre"
+nome = "Investida do Chifre"
+descricao = "Agacha e explode para a frente. Grande dano de postura. Não alcança alvos no ar. Aperte no momento certo para bônus."
+power = 175.0
+posture_power = 42.0
+energy_cost = 12
+resource_gain = 10
+only_ground = true
+timed_bonus = true
+animation = &"skill"
+vfx = &"impacto_terra"
+sfx = &"investida"
+icon = "investida_chifre"

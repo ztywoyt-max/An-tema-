@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_o125j"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_5hajf"]
+
+[resource]
+script = ExtResource("2_5hajf")
+id = &"eclipse_mil_cores"
+nome = "Eclipse de Mil Cores"
+descricao = "SUPREMA. As asas cobrem o céu. Dano de luz em todos e um efeito do padrão atual (Aurora cura, Brasa queima, Véu protege, Miragem ilude)."
+kind = 3
+target = 1
+damage_type = 4
+stat = 1
+power = 210.0
+posture_power = 40.0
+reaches_air = true
+animation = &"cast"
+vfx = &"eclipse"
+sfx = &"eclipse"
+camera = &"supreme"
+melee = false
+icon = "eclipse_mil_cores"

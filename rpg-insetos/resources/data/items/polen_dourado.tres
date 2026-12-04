@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_aru6n"]
+[ext_resource type="Resource" path="res://resources/data/statuses/regeneracao.tres" id="2_jgbys"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_gtpsa"]
+
+[sub_resource type="Resource" id="Resource_2frql"]
+script = ExtResource("1_aru6n")
+kind = 12
+
+[sub_resource type="Resource" id="Resource_nirm5"]
+script = ExtResource("1_aru6n")
+kind = 3
+status = ExtResource("2_jgbys")
+duration = 3
+
+[resource]
+script = ExtResource("3_gtpsa")
+id = &"polen_dourado"
+nome = "Pólen Dourado"
+descricao = "Remove condições negativas e concede Regeneração."
+preco = 26
+icone = "polen_dourado"
+cor = Color(1, 0.8784314, 0.4392157, 1)
+efeitos = Array[ExtResource("1_aru6n")]([SubResource("Resource_2frql"), SubResource("Resource_nirm5")])

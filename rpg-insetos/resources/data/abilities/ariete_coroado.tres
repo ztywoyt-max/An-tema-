@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_k3tjf"]
+[ext_resource type="Resource" path="res://resources/data/statuses/atordoado.tres" id="2_vnxyu"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_sg1vu"]
+
+[sub_resource type="Resource" id="Resource_pmnq1"]
+script = ExtResource("1_k3tjf")
+kind = 3
+status = ExtResource("2_vnxyu")
+duration = 1
+chance = 0.35
+
+[resource]
+script = ExtResource("3_sg1vu")
+id = &"ariete_coroado"
+nome = "Aríete Coroado"
+descricao = "(Evolução) O chifre coroado golpeia com dentes de quitina: pode atordoar."
+power = 240.0
+posture_power = 70.0
+energy_cost = 22
+resource_gain = 10
+effects = Array[ExtResource("1_k3tjf")]([SubResource("Resource_pmnq1")])
+animation = &"skill"
+vfx = &"impacto_terra"
+sfx = &"investida"
+icon = "ariete_coroado"

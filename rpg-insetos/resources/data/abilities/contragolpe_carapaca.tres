@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_rmgpp"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_80sxo"]
+
+[resource]
+script = ExtResource("2_80sxo")
+id = &"contragolpe_carapaca"
+nome = "Contragolpe Blindado"
+descricao = "Descarrega toda a Carapaça acumulada num golpe. +1,6 de poder por ponto consumido (mínimo 40)."
+power = 90.0
+posture_power = 30.0
+energy_cost = 8
+resource_cost = 40
+reaches_air = true
+consumes_all_resource = true
+per_resource_power = 1.6
+animation = &"fury"
+vfx = &"impacto"
+sfx = &"contragolpe"
+icon = "contragolpe_carapaca"

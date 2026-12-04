@@ -1,0 +1,385 @@
+{
+ "id": "besouro_costas",
+ "size": [
+  900,
+  900
+ ],
+ "origin": [
+  450,
+  842
+ ],
+ "ppu": 560.0,
+ "parts": [
+  {
+   "name": "thorax",
+   "rect": [
+    265,
+    278,
+    347,
+    162
+   ],
+   "pivot": [
+    450.0,
+    420.0
+   ],
+   "parent": null,
+   "z": 30,
+   "sheen": 0.9,
+   "iridescence": 0.75
+  },
+  {
+   "name": "horn",
+   "rect": [
+    399,
+    80,
+    131,
+    290
+   ],
+   "pivot": [
+    451.8,
+    318.0
+   ],
+   "parent": "thorax",
+   "z": 34,
+   "sheen": 0.9
+  },
+  {
+   "name": "head",
+   "rect": [
+    384,
+    260,
+    125,
+    72
+   ],
+   "pivot": [
+    450.0,
+    304.0
+   ],
+   "parent": "thorax",
+   "z": 24
+  },
+  {
+   "name": "horn_head",
+   "rect": [
+    406,
+    191,
+    63,
+    122
+   ],
+   "pivot": [
+    441.68,
+    290.0
+   ],
+   "parent": "head",
+   "z": 23
+  },
+  {
+   "name": "antenna_l",
+   "rect": [
+    347,
+    267,
+    67,
+    44
+   ],
+   "pivot": [
+    402.15999999999997,
+    300.0
+   ],
+   "parent": "head",
+   "z": 22
+  },
+  {
+   "name": "antenna_r",
+   "rect": [
+    480,
+    267,
+    60,
+    44
+   ],
+   "pivot": [
+    491.4,
+    300.0
+   ],
+   "parent": "head",
+   "z": 22
+  },
+  {
+   "name": "abdomen",
+   "rect": [
+    278,
+    398,
+    323,
+    399
+   ],
+   "pivot": [
+    450.0,
+    430.0
+   ],
+   "parent": "thorax",
+   "z": 8
+  },
+  {
+   "name": "wing_l",
+   "rect": [
+    -2,
+    257,
+    439,
+    264
+   ],
+   "pivot": [
+    412.56,
+    440.0
+   ],
+   "parent": "thorax",
+   "z": 12,
+   "translucent": true,
+   "opacity": 0.72,
+   "hidden": true
+  },
+  {
+   "name": "wing_r",
+   "rect": [
+    460,
+    257,
+    383,
+    264
+   ],
+   "pivot": [
+    482.4,
+    440.0
+   ],
+   "parent": "thorax",
+   "z": 13,
+   "translucent": true,
+   "opacity": 0.72,
+   "hidden": true
+  },
+  {
+   "name": "leg_h_l_upper",
+   "rect": [
+    196,
+    689,
+    159,
+    92
+   ],
+   "pivot": [
+    325.2,
+    716.0
+   ],
+   "parent": "thorax",
+   "z": 4
+  },
+  {
+   "name": "leg_h_l_lower",
+   "rect": [
+    184,
+    727,
+    81,
+    153
+   ],
+   "pivot": [
+    217.04,
+    760.0
+   ],
+   "parent": "leg_h_l_upper",
+   "z": 5
+  },
+  {
+   "name": "leg_h_r_upper",
+   "rect": [
+    528,
+    689,
+    145,
+    92
+   ],
+   "pivot": [
+    558.0,
+    716.0
+   ],
+   "parent": "thorax",
+   "z": 4
+  },
+  {
+   "name": "leg_h_r_lower",
+   "rect": [
+    607,
+    727,
+    77,
+    153
+   ],
+   "pivot": [
+    651.6,
+    760.0
+   ],
+   "parent": "leg_h_r_upper",
+   "z": 5
+  },
+  {
+   "name": "leg_m_l_upper",
+   "rect": [
+    166,
+    560,
+    175,
+    64
+   ],
+   "pivot": [
+    312.72,
+    586.0
+   ],
+   "parent": "thorax",
+   "z": 2
+  },
+  {
+   "name": "leg_m_l_lower",
+   "rect": [
+    136,
+    573,
+    81,
+    155
+   ],
+   "pivot": [
+    185.83999999999997,
+    604.0
+   ],
+   "parent": "leg_m_l_upper",
+   "z": 3
+  },
+  {
+   "name": "leg_m_r_upper",
+   "rect": [
+    540,
+    560,
+    158,
+    64
+   ],
+   "pivot": [
+    568.8,
+    586.0
+   ],
+   "parent": "thorax",
+   "z": 2
+  },
+  {
+   "name": "leg_m_r_lower",
+   "rect": [
+    647,
+    573,
+    79,
+    155
+   ],
+   "pivot": [
+    678.6,
+    604.0
+   ],
+   "parent": "leg_m_r_upper",
+   "z": 3
+  },
+  {
+   "name": "leg_f_l_upper",
+   "rect": [
+    208,
+    405,
+    143,
+    50
+   ],
+   "pivot": [
+    325.2,
+    430.0
+   ],
+   "parent": "thorax",
+   "z": 0
+  },
+  {
+   "name": "leg_f_l_lower",
+   "rect": [
+    164,
+    400,
+    94,
+    142
+   ],
+   "pivot": [
+    227.44,
+    430.0
+   ],
+   "parent": "leg_f_l_upper",
+   "z": 1
+  },
+  {
+   "name": "leg_f_r_upper",
+   "rect": [
+    532,
+    405,
+    130,
+    50
+   ],
+   "pivot": [
+    558.0,
+    430.0
+   ],
+   "parent": "thorax",
+   "z": 0
+  },
+  {
+   "name": "leg_f_r_lower",
+   "rect": [
+    612,
+    400,
+    89,
+    142
+   ],
+   "pivot": [
+    642.6,
+    430.0
+   ],
+   "parent": "leg_f_r_upper",
+   "z": 1
+  },
+  {
+   "name": "elytron_l",
+   "rect": [
+    229,
+    357,
+    237,
+    509
+   ],
+   "pivot": [
+    435.44,
+    414.0
+   ],
+   "parent": "thorax",
+   "z": 20,
+   "sheen": 0.9,
+   "iridescence": 0.85
+  },
+  {
+   "name": "elytron_r",
+   "rect": [
+    433,
+    357,
+    210,
+    509
+   ],
+   "pivot": [
+    462.6,
+    414.0
+   ],
+   "parent": "thorax",
+   "z": 21,
+   "sheen": 0.9,
+   "iridescence": 0.85
+  }
+ ],
+ "variants": {
+  "evo": {
+   "horn": {
+    "file": "horn__evo",
+    "rect": [
+     369,
+     -8,
+     187,
+     408
+    ]
+   }
+  }
+ }
+}

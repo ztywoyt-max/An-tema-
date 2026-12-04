@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_sniwu"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_4stpn"]
+
+[resource]
+script = ExtResource("2_4stpn")
+id = &"seda_crua"
+nome = "Seda Crua"
+descricao = "Fio de seda ainda pegajoso."
+kind = 2
+preco = 8
+icone = "seda_crua"
+cor = Color(0.9411765, 0.9254902, 0.8784314, 1)

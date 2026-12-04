@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_8kxoq"]
+
+[resource]
+script = ExtResource("1_8kxoq")
+id = &"regeneracao"
+nome = "Regeneração"
+descricao = "Recupera 7% da vitalidade por turno."
+cor = Color(0.6039216, 0.8784314, 0.47843137, 1)
+positivo = true
+duracao_padrao = 3
+cura_por_turno = 0.07
+icone = "regeneracao"
+tag = &"regeneracao"

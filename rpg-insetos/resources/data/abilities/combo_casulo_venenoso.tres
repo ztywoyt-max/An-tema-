@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_20qj8"]
+[ext_resource type="Resource" path="res://resources/data/statuses/seda.tres" id="2_hxvav"]
+[ext_resource type="Resource" path="res://resources/data/statuses/veneno.tres" id="3_oeb7h"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="4_ilddy"]
+
+[sub_resource type="Resource" id="Resource_yxf1r"]
+script = ExtResource("1_20qj8")
+kind = 3
+status = ExtResource("2_hxvav")
+duration = 2
+
+[sub_resource type="Resource" id="Resource_arn7o"]
+script = ExtResource("1_20qj8")
+kind = 3
+status = ExtResource("3_oeb7h")
+duration = 3
+
+[resource]
+script = ExtResource("4_ilddy")
+id = &"combo_casulo_venenoso"
+nome = "Casulo Venenoso"
+descricao = "(Prevista: Lagarta + Vespa) Seda envolve o alvo e o ferrão injeta veneno."
+kind = 4
+damage_type = 3
+stat = 1
+power = 160.0
+effects = Array[ExtResource("1_20qj8")]([SubResource("Resource_yxf1r"), SubResource("Resource_arn7o")])
+icon = "combo_casulo_venenoso"

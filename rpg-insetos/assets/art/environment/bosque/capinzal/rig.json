@@ -1,0 +1,32 @@
+{
+ "id": "capinzal",
+ "size": [
+  1100,
+  1000
+ ],
+ "origin": [
+  550.0,
+  980
+ ],
+ "ppu": 170.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    1100,
+    1000
+   ],
+   "pivot": [
+    550.0,
+    980.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.3,
+   "translucency": 0.4
+  }
+ ],
+ "variants": {}
+}

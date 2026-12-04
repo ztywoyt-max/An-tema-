@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_tdtdf"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_2ota0"]
+
+[resource]
+script = ExtResource("2_2ota0")
+id = &"golpe_relampago"
+nome = "Golpe Relâmpago"
+descricao = "Consome todo o Foco: +1,2 de poder por ponto. Mais forte contra alvos com postura quebrada ou feridos."
+damage_type = 1
+power = 150.0
+posture_power = 22.0
+crit_bonus = 0.25
+energy_cost = 12
+reaches_air = true
+timed_bonus = true
+consumes_all_resource = true
+per_resource_power = 1.2
+execute_bonus = 0.5
+animation = &"skill"
+vfx = &"corte_forte"
+sfx = &"relampago"
+icon = "golpe_relampago"

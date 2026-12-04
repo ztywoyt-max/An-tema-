@@ -1,0 +1,32 @@
+{
+ "id": "trevo",
+ "size": [
+  1100,
+  1300
+ ],
+ "origin": [
+  550.0,
+  1280
+ ],
+ "ppu": 160.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    1100,
+    1300
+   ],
+   "pivot": [
+    550.0,
+    1280.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.35,
+   "translucency": 0.4
+  }
+ ],
+ "variants": {}
+}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="1_g4d4i"]
+
+[resource]
+script = ExtResource("1_g4d4i")
+id = &"resina_para_melina"
+nome = "Resina para Melina"
+descricao = "Melina, a mercadora abelha, precisa de resina fresca para selar a loja antes da chuva."
+etapas = PackedStringArray("Colete 3 gotas de resina na Trilha das Raízes.", "Entregue a resina a Melina.")
+recompensa_xp = 40
+recompensa_seiva = 40
+recompensa_itens = {
+&"anel_seda_antenas": 1
+}
+principal = false

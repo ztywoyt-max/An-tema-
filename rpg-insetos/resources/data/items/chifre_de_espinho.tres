@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_4xe3w"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_bwe64"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_xlmxr"]
+
+[sub_resource type="Resource" id="Resource_ocuma"]
+script = ExtResource("1_4xe3w")
+forca = 6.0
+postura = 15.0
+
+[resource]
+script = ExtResource("3_xlmxr")
+id = &"chifre_de_espinho"
+nome = "Ponteira de Espinho"
+descricao = "Espinho de roseira encaixado na ponta do chifre. Aparar perfeitamente fere o atacante."
+kind = 1
+preco = 140
+icone = "chifre_de_espinho"
+cor = Color(0.65882355, 0.3529412, 0.22745098, 1)
+slot = &"cabeca"
+anatomia_req = Array[StringName]([&"chifre"])
+bonus = SubResource("Resource_ocuma")
+passiva = &"espinho"
+passiva_descricao = "Aparar perfeito causa dano ao atacante."

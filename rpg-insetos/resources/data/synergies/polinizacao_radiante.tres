@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SynergyData" format=3]
+
+[ext_resource type="Resource" path="res://resources/data/abilities/combo_polinizacao_radiante.tres" id="1_phri1"]
+[ext_resource type="Script" path="res://scripts/data/synergy_data.gd" id="2_kigbf"]
+
+[resource]
+script = ExtResource("2_kigbf")
+id = &"polinizacao_radiante"
+nome = "Polinização Radiante"
+descricao = "(Prevista: Borboleta + Abelha) Pólen dourado cura e fortalece."
+especie_a = &"borboleta"
+especie_b = &"abelha"
+habilidade = ExtResource("1_phri1")
+implementada = false

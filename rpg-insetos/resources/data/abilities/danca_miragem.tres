@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_6kvl3"]
+[ext_resource type="Resource" path="res://resources/data/statuses/ilusao.tres" id="2_ww6v8"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_fsien"]
+
+[sub_resource type="Resource" id="Resource_pmubp"]
+script = ExtResource("1_6kvl3")
+kind = 3
+status = ExtResource("2_ww6v8")
+duration = 2
+chance = 0.75
+
+[resource]
+script = ExtResource("3_fsien")
+id = &"danca_miragem"
+nome = "Dança das Miragens"
+descricao = "(Padrão Miragem) Ilusões cercam os inimigos: podem ficar Iludidos (75%)."
+target = 1
+damage_type = 4
+stat = 1
+power = 60.0
+energy_cost = 14
+effects = Array[ExtResource("1_6kvl3")]([SubResource("Resource_pmubp")])
+reaches_air = true
+require_pattern = &"miragem"
+animation = &"cast"
+vfx = &"miragem"
+sfx = &"miragem"
+melee = false
+icon = "danca_miragem"

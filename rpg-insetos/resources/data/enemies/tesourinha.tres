@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_action_data.gd" id="1_qigw4"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_wtuj0"]
+[ext_resource type="Script" path="res://scripts/data/drop_data.gd" id="3_fh1q2"]
+[ext_resource type="Script" path="res://scripts/data/enemy_part_data.gd" id="4_ebf2m"]
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="5_r7wft"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="6_1v37l"]
+
+[sub_resource type="Resource" id="Resource_o8386"]
+script = ExtResource("1_qigw4")
+id = &"pinca_dupla"
+nome = "Pinça Dupla"
+descricao = "Duas pinçadas rápidas."
+power = 70.0
+damage_type = 1
+hit_times = Array[float]([0.55, 0.95])
+telegraph = 0.7
+posture_power = 12.0
+weight = 2.0
+vfx = &"corte"
+sfx = &"pinca"
+cue_color = Color(1, 0.8, 0.4, 1)
+source_part = &"forceps"
+
+[sub_resource type="Resource" id="Resource_ubu7v"]
+script = ExtResource("1_qigw4")
+id = &"investida_rasteira"
+nome = "Investida Rasteira"
+descricao = "Corre rente ao chão e colide."
+power = 105.0
+hit_times = Array[float]([0.7])
+telegraph = 0.9
+posture_power = 18.0
+weight = 1.5
+vfx = &"impacto"
+sfx = &"impacto"
+
+[sub_resource type="Resource" id="Resource_n566i"]
+script = ExtResource("1_qigw4")
+id = &"erguer_forceps"
+nome = "Erguer Fórceps"
+descricao = "Assume postura defensiva."
+power = 0.0
+target = 4
+weight = 0.8
+cooldown = 2
+special = &"defender"
+animation = &"defend"
+sfx = &"guarda"
+
+[sub_resource type="Resource" id="Resource_biieq"]
+script = ExtResource("3_fh1q2")
+item = &"quitina_partida"
+chance = 0.6
+
+[sub_resource type="Resource" id="Resource_4fsji"]
+script = ExtResource("3_fh1q2")
+item = &"gota_nectar"
+chance = 0.2
+
+[sub_resource type="Resource" id="Resource_21rcr"]
+script = ExtResource("4_ebf2m")
+id = &"forceps"
+nome = "Fórceps"
+vida = 45.0
+osso = "forceps"
+efeito_quebra = &"desarmar"
+descricao_quebra = "Sem as pinças, não pode usar a Pinça Dupla."
+repasse = 0.6
+
+[sub_resource type="Resource" id="Resource_3ucv0"]
+script = ExtResource("6_1v37l")
+vitalidade = 190.0
+forca = 19.0
+defesa = 13.0
+agilidade = 11.0
+precisao = 11.0
+resistencia = 9.0
+potencia = 6.0
+postura = 60.0
+
+[resource]
+script = ExtResource("5_r7wft")
+id = &"tesourinha"
+nome = "Tesourinha-do-tronco"
+descricao = "Guarda frestas de casca como se fossem castelos. Ergue as pinças do abdômen para intimidar — e não está blefando."
+categoria = &"territorial"
+classificacao = "Inseto (Dermaptera)"
+nivel = 3
+stats = SubResource("Resource_3ucv0")
+afinidades = {
+0: 1.3,
+1: 0.8
+}
+postura_max = 60.0
+partes = Array[ExtResource("4_ebf2m")]([SubResource("Resource_21rcr")])
+acoes = Array[ExtResource("1_qigw4")]([SubResource("Resource_o8386"), SubResource("Resource_ubu7v"), SubResource("Resource_n566i")])
+xp = 26
+seiva = 9
+drops = Array[ExtResource("3_fh1q2")]([SubResource("Resource_biieq"), SubResource("Resource_4fsji")])
+rig = "res://assets/art/enemies/tesourinha"
+familia_anim = "tesourinha"
+escala = 0.9
+comportamento = &"guarda"
+velocidade_campo = 2.4
+raio_visao = 5.0
+dica_bestiario = "Fraca contra Impacto. Quebre o Fórceps para desarmá-la."

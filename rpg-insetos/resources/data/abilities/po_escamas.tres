@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_ej6u4"]
+[ext_resource type="Resource" path="res://resources/data/statuses/cegueira.tres" id="2_knmj6"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_wv3qx"]
+
+[sub_resource type="Resource" id="Resource_ahlxp"]
+script = ExtResource("1_ej6u4")
+kind = 3
+status = ExtResource("2_knmj6")
+duration = 2
+chance = 0.8
+
+[resource]
+script = ExtResource("3_wv3qx")
+id = &"po_escamas"
+nome = "Pó de Escamas"
+descricao = "Nuvem de escamas nos olhos do alvo: ofusca (80%)."
+damage_type = 6
+stat = 1
+power = 60.0
+posture_power = 8.0
+energy_cost = 10
+resource_gain = 10
+effects = Array[ExtResource("1_ej6u4")]([SubResource("Resource_ahlxp")])
+reaches_air = true
+animation = &"cast"
+vfx = &"po"
+sfx = &"po"
+melee = false
+icon = "po_escamas"

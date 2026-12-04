@@ -1,0 +1,38 @@
+{
+ "id": "flor_descanso",
+ "size": [
+  760,
+  980
+ ],
+ "origin": [
+  380.0,
+  960
+ ],
+ "ppu": 170.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    760,
+    980
+   ],
+   "pivot": [
+    380.0,
+    960.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.4,
+   "emission": 2.6,
+   "emission_color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "translucency": 0.4
+  }
+ ],
+ "variants": {}
+}

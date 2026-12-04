@@ -1,0 +1,353 @@
+{
+ "id": "borboleta_costas",
+ "size": [
+  1000,
+  900
+ ],
+ "origin": [
+  500,
+  870
+ ],
+ "ppu": 640.0,
+ "parts": [
+  {
+   "name": "thorax",
+   "rect": [
+    457,
+    304,
+    86,
+    116
+   ],
+   "pivot": [
+    500.0,
+    380.0
+   ],
+   "parent": null,
+   "z": 30
+  },
+  {
+   "name": "head",
+   "rect": [
+    467,
+    283,
+    66,
+    62
+   ],
+   "pivot": [
+    500.0,
+    330.0
+   ],
+   "parent": "thorax",
+   "z": 31
+  },
+  {
+   "name": "abdomen",
+   "rect": [
+    466,
+    384,
+    68,
+    238
+   ],
+   "pivot": [
+    500.0,
+    400.0
+   ],
+   "parent": "thorax",
+   "z": 29
+  },
+  {
+   "name": "antenna_l",
+   "rect": [
+    414,
+    155,
+    88,
+    155
+   ],
+   "pivot": [
+    492.0,
+    300.0
+   ],
+   "parent": "head",
+   "z": 28
+  },
+  {
+   "name": "antenna_r",
+   "rect": [
+    498,
+    155,
+    88,
+    155
+   ],
+   "pivot": [
+    508.0,
+    300.0
+   ],
+   "parent": "head",
+   "z": 28
+  },
+  {
+   "name": "forewing_l",
+   "rect": [
+    65,
+    109,
+    440,
+    326
+   ],
+   "pivot": [
+    486.0,
+    340.0
+   ],
+   "parent": "thorax",
+   "z": 20,
+   "sheen": 0.55,
+   "iridescence": 0.8
+  },
+  {
+   "name": "forewing_r",
+   "rect": [
+    495,
+    109,
+    440,
+    326
+   ],
+   "pivot": [
+    514.0,
+    340.0
+   ],
+   "parent": "thorax",
+   "z": 21,
+   "sheen": 0.55,
+   "iridescence": 0.8
+  },
+  {
+   "name": "hindwing_l",
+   "rect": [
+    147,
+    356,
+    361,
+    359
+   ],
+   "pivot": [
+    486.0,
+    392.0
+   ],
+   "parent": "thorax",
+   "z": 18,
+   "sheen": 0.55,
+   "iridescence": 0.8
+  },
+  {
+   "name": "hindwing_r",
+   "rect": [
+    492,
+    356,
+    361,
+    359
+   ],
+   "pivot": [
+    514.0,
+    392.0
+   ],
+   "parent": "thorax",
+   "z": 19,
+   "sheen": 0.55,
+   "iridescence": 0.8
+  }
+ ],
+ "variants": {
+  "brasa": {
+   "forewing_l": {
+    "file": "forewing_l__brasa",
+    "rect": [
+     65,
+     109,
+     440,
+     326
+    ]
+   },
+   "forewing_r": {
+    "file": "forewing_r__brasa",
+    "rect": [
+     495,
+     109,
+     440,
+     326
+    ]
+   },
+   "hindwing_l": {
+    "file": "hindwing_l__brasa",
+    "rect": [
+     147,
+     356,
+     361,
+     359
+    ]
+   },
+   "hindwing_r": {
+    "file": "hindwing_r__brasa",
+    "rect": [
+     492,
+     356,
+     361,
+     359
+    ]
+   }
+  },
+  "veu": {
+   "forewing_l": {
+    "file": "forewing_l__veu",
+    "rect": [
+     65,
+     109,
+     440,
+     326
+    ]
+   },
+   "forewing_r": {
+    "file": "forewing_r__veu",
+    "rect": [
+     495,
+     109,
+     440,
+     326
+    ]
+   },
+   "hindwing_l": {
+    "file": "hindwing_l__veu",
+    "rect": [
+     147,
+     356,
+     361,
+     359
+    ]
+   },
+   "hindwing_r": {
+    "file": "hindwing_r__veu",
+    "rect": [
+     492,
+     356,
+     361,
+     359
+    ]
+   }
+  },
+  "miragem": {
+   "forewing_l": {
+    "file": "forewing_l__miragem",
+    "rect": [
+     65,
+     109,
+     440,
+     326
+    ]
+   },
+   "forewing_r": {
+    "file": "forewing_r__miragem",
+    "rect": [
+     495,
+     109,
+     440,
+     326
+    ]
+   },
+   "hindwing_l": {
+    "file": "hindwing_l__miragem",
+    "rect": [
+     147,
+     356,
+     361,
+     359
+    ]
+   },
+   "hindwing_r": {
+    "file": "hindwing_r__miragem",
+    "rect": [
+     492,
+     356,
+     361,
+     359
+    ]
+   }
+  },
+  "aurora_evo": {
+   "hindwing_l": {
+    "file": "hindwing_l__aurora_evo",
+    "rect": [
+     147,
+     356,
+     361,
+     471
+    ]
+   },
+   "hindwing_r": {
+    "file": "hindwing_r__aurora_evo",
+    "rect": [
+     492,
+     356,
+     361,
+     471
+    ]
+   }
+  },
+  "brasa_evo": {
+   "hindwing_l": {
+    "file": "hindwing_l__brasa_evo",
+    "rect": [
+     147,
+     356,
+     361,
+     471
+    ]
+   },
+   "hindwing_r": {
+    "file": "hindwing_r__brasa_evo",
+    "rect": [
+     492,
+     356,
+     361,
+     471
+    ]
+   }
+  },
+  "veu_evo": {
+   "hindwing_l": {
+    "file": "hindwing_l__veu_evo",
+    "rect": [
+     147,
+     356,
+     361,
+     471
+    ]
+   },
+   "hindwing_r": {
+    "file": "hindwing_r__veu_evo",
+    "rect": [
+     492,
+     356,
+     361,
+     471
+    ]
+   }
+  },
+  "miragem_evo": {
+   "hindwing_l": {
+    "file": "hindwing_l__miragem_evo",
+    "rect": [
+     147,
+     356,
+     361,
+     471
+    ]
+   },
+   "hindwing_r": {
+    "file": "hindwing_r__miragem_evo",
+    "rect": [
+     492,
+     356,
+     361,
+     471
+    ]
+   }
+  }
+ }
+}

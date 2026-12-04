@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_i4kah"]
+
+[resource]
+script = ExtResource("1_i4kah")
+id = &"no_ar"
+nome = "No ar"
+descricao = "Fora do alcance de golpes de solo."
+cor = Color(0.627451, 0.8156863, 1, 1)
+positivo = true
+duracao_padrao = 99
+icone = "no_ar"
+tag = &"no_ar"

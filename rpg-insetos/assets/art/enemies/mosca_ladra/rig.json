@@ -1,0 +1,319 @@
+{
+ "id": "mosca_ladra",
+ "size": [
+  900,
+  860
+ ],
+ "origin": [
+  450,
+  820
+ ],
+ "ppu": 540.0,
+ "parts": [
+  {
+   "name": "thorax",
+   "rect": [
+    329,
+    286,
+    242,
+    198
+   ],
+   "pivot": [
+    450.0,
+    430.0
+   ],
+   "parent": null,
+   "z": 30
+  },
+  {
+   "name": "abdomen",
+   "rect": [
+    388,
+    388,
+    124,
+    364
+   ],
+   "pivot": [
+    450.0,
+    460.0
+   ],
+   "parent": "thorax",
+   "z": 24
+  },
+  {
+   "name": "head",
+   "rect": [
+    315,
+    190,
+    270,
+    206
+   ],
+   "pivot": [
+    450.0,
+    320.0
+   ],
+   "parent": "thorax",
+   "z": 40
+  },
+  {
+   "name": "proboscis",
+   "rect": [
+    430,
+    340,
+    40,
+    93
+   ],
+   "pivot": [
+    450.0,
+    362.0
+   ],
+   "parent": "head",
+   "z": 41
+  },
+  {
+   "name": "antenna_l",
+   "rect": [
+    414,
+    166,
+    39,
+    75
+   ],
+   "pivot": [
+    442.0,
+    230.0
+   ],
+   "parent": "head",
+   "z": 39
+  },
+  {
+   "name": "antenna_r",
+   "rect": [
+    447,
+    166,
+    39,
+    75
+   ],
+   "pivot": [
+    458.0,
+    230.0
+   ],
+   "parent": "head",
+   "z": 39
+  },
+  {
+   "name": "wing_l",
+   "rect": [
+    14,
+    239,
+    415,
+    163
+   ],
+   "pivot": [
+    406.0,
+    344.0
+   ],
+   "parent": "thorax",
+   "z": 10,
+   "translucent": true,
+   "opacity": 0.55
+  },
+  {
+   "name": "wing_r",
+   "rect": [
+    471,
+    239,
+    415,
+    163
+   ],
+   "pivot": [
+    494.0,
+    344.0
+   ],
+   "parent": "thorax",
+   "z": 10,
+   "translucent": true,
+   "opacity": 0.55
+  },
+  {
+   "name": "leg_f_l_upper",
+   "rect": [
+    323,
+    399,
+    110,
+    88
+   ],
+   "pivot": [
+    410.0,
+    420.0
+   ],
+   "parent": "thorax",
+   "z": 44
+  },
+  {
+   "name": "leg_f_l_lower",
+   "rect": [
+    305,
+    442,
+    66,
+    179
+   ],
+   "pivot": [
+    340.0,
+    470.0
+   ],
+   "parent": "leg_f_l_upper",
+   "z": 45
+  },
+  {
+   "name": "leg_f_r_upper",
+   "rect": [
+    467,
+    399,
+    110,
+    88
+   ],
+   "pivot": [
+    490.0,
+    420.0
+   ],
+   "parent": "thorax",
+   "z": 44
+  },
+  {
+   "name": "leg_f_r_lower",
+   "rect": [
+    529,
+    442,
+    66,
+    179
+   ],
+   "pivot": [
+    560.0,
+    470.0
+   ],
+   "parent": "leg_f_r_upper",
+   "z": 45
+  },
+  {
+   "name": "leg_m_l_upper",
+   "rect": [
+    313,
+    419,
+    130,
+    118
+   ],
+   "pivot": [
+    420.0,
+    440.0
+   ],
+   "parent": "thorax",
+   "z": 42
+  },
+  {
+   "name": "leg_m_l_lower",
+   "rect": [
+    274,
+    492,
+    84,
+    189
+   ],
+   "pivot": [
+    330.0,
+    520.0
+   ],
+   "parent": "leg_m_l_upper",
+   "z": 43
+  },
+  {
+   "name": "leg_m_r_upper",
+   "rect": [
+    457,
+    419,
+    130,
+    118
+   ],
+   "pivot": [
+    480.0,
+    440.0
+   ],
+   "parent": "thorax",
+   "z": 42
+  },
+  {
+   "name": "leg_m_r_lower",
+   "rect": [
+    542,
+    492,
+    84,
+    189
+   ],
+   "pivot": [
+    570.0,
+    520.0
+   ],
+   "parent": "leg_m_r_upper",
+   "z": 43
+  },
+  {
+   "name": "leg_h_l_upper",
+   "rect": [
+    343,
+    435,
+    110,
+    142
+   ],
+   "pivot": [
+    430.0,
+    456.0
+   ],
+   "parent": "thorax",
+   "z": 20
+  },
+  {
+   "name": "leg_h_l_lower",
+   "rect": [
+    332,
+    532,
+    60,
+    238
+   ],
+   "pivot": [
+    360.0,
+    560.0
+   ],
+   "parent": "leg_h_l_upper",
+   "z": 21
+  },
+  {
+   "name": "leg_h_r_upper",
+   "rect": [
+    447,
+    435,
+    110,
+    142
+   ],
+   "pivot": [
+    470.0,
+    456.0
+   ],
+   "parent": "thorax",
+   "z": 20
+  },
+  {
+   "name": "leg_h_r_lower",
+   "rect": [
+    508,
+    532,
+    60,
+    238
+   ],
+   "pivot": [
+    540.0,
+    560.0
+   ],
+   "parent": "leg_h_r_upper",
+   "z": 21
+  }
+ ],
+ "variants": {}
+}

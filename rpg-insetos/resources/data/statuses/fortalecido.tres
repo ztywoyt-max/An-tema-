@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_6mxsh"]
+
+[resource]
+script = ExtResource("1_6mxsh")
+id = &"fortalecido"
+nome = "Fortalecido"
+descricao = "Causa 25% a mais de dano."
+cor = Color(1, 0.6039216, 0.3137255, 1)
+positivo = true
+duracao_padrao = 3
+dano_causado = 1.25
+icone = "fortalecido"
+tag = &"fortalecido"

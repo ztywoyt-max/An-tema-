@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_dem1q"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_aw3pv"]
+
+[resource]
+script = ExtResource("2_aw3pv")
+id = &"quitina_partida"
+nome = "Quitina Partida"
+descricao = "Lasca de exoesqueleto. Ferreiros da vila pagam bem."
+kind = 2
+preco = 6
+icone = "quitina_partida"
+cor = Color(0.5019608, 0.3764706, 0.3137255, 1)

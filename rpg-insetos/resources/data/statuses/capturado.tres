@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_5glk6"]
+
+[resource]
+script = ExtResource("1_5glk6")
+id = &"capturado"
+nome = "Capturado"
+descricao = "Preso nas garras. Não pode agir até ser libertado."
+cor = Color(0.7529412, 0.2509804, 0.2509804, 1)
+duracao_padrao = 99
+impede_acao = true
+icone = "capturado"
+tag = &"capturado"

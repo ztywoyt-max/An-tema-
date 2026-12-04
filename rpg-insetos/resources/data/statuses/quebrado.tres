@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_5q0pc"]
+
+[resource]
+script = ExtResource("1_5q0pc")
+id = &"quebrado"
+nome = "Postura quebrada"
+descricao = "Cambaleia: perde o turno e recebe 30% a mais de dano."
+cor = Color(1, 0.8156863, 0.5019608, 1)
+duracao_padrao = 1
+dano_recebido = 1.3
+impede_acao = true
+icone = "quebrado"
+tag = &"quebrado"

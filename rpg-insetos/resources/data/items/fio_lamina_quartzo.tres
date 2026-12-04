@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_gbmf6"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_svac0"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_h3v8p"]
+
+[sub_resource type="Resource" id="Resource_h8klv"]
+script = ExtResource("1_gbmf6")
+forca = 2.0
+precisao = 3.0
+
+[resource]
+script = ExtResource("3_h3v8p")
+id = &"fio_lamina_quartzo"
+nome = "Fio de Quartzo"
+descricao = "Lascas de quartzo coladas com seda nas tíbias raptoriais."
+kind = 1
+preco = 40
+icone = "fio_lamina_quartzo"
+cor = Color(0.84705883, 0.9098039, 0.9411765, 1)
+slot = &"membros"
+anatomia_req = Array[StringName]([&"patas_raptoriais"])
+bonus = SubResource("Resource_h8klv")

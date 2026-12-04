@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_d6851"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_jianm"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_p7jkb"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="4_0mnhl"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="5_yyovu"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="6_r16jb"]
+
+[sub_resource type="Resource" id="Resource_1ajm7"]
+script = ExtResource("2_jianm")
+vitalidade = 85.0
+energia = 58.0
+forca = 10.0
+defesa = 10.0
+agilidade = 13.0
+precisao = 13.0
+resistencia = 13.0
+potencia = 14.0
+postura = 45.0
+
+[sub_resource type="Resource" id="Resource_50doi"]
+script = ExtResource("2_jianm")
+vitalidade = 9.0
+energia = 3.0
+forca = 1.2
+defesa = 1.1
+agilidade = 1.0
+precisao = 1.0
+resistencia = 1.0
+potencia = 1.2
+postura = 3.0
+
+[sub_resource type="Resource" id="Resource_vn3eh"]
+script = ExtResource("2_jianm")
+
+[sub_resource type="Resource" id="Resource_1c1sy"]
+script = ExtResource("4_0mnhl")
+id = &"abelha_l0"
+nome = "Jataí"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_vn3eh")
+
+[sub_resource type="Resource" id="Resource_xxoms"]
+script = ExtResource("2_jianm")
+
+[sub_resource type="Resource" id="Resource_duls1"]
+script = ExtResource("4_0mnhl")
+id = &"abelha_l1"
+nome = "Mamangava"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_xxoms")
+
+[sub_resource type="Resource" id="Resource_v360f"]
+script = ExtResource("2_jianm")
+
+[sub_resource type="Resource" id="Resource_g0dux"]
+script = ExtResource("4_0mnhl")
+id = &"abelha_l2"
+nome = "Uruçu"
+descricao = "(Prevista)"
+bonus = SubResource("Resource_v360f")
+
+[resource]
+script = ExtResource("6_r16jb")
+id = &"abelha"
+nome = "Abelha"
+descricao = "Converte Néctar em curas, bênçãos e ferroadas de sacrifício."
+cultura = "Comerciantes e curandeiras; as colmeias são cidades de cera com leis de mel."
+papel = "Cura / sustento"
+base = SubResource("Resource_1ajm7")
+crescimento = SubResource("Resource_50doi")
+recurso_id = &"néctar"
+recurso_nome = "Néctar"
+recurso_descricao = "Converte Néctar em curas, bênçãos e ferroadas de sacrifício."
+linhagens = Array[ExtResource("4_0mnhl")]([SubResource("Resource_1c1sy"), SubResource("Resource_duls1"), SubResource("Resource_g0dux")])
+limitacoes = "A ferroada máxima custa vitalidade própria."
+exploracao_habilidade = &"polinizar"
+exploracao_nome = "Polinizar"

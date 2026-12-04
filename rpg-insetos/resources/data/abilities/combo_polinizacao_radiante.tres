@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_fd4va"]
+[ext_resource type="Resource" path="res://resources/data/statuses/fortalecido.tres" id="2_oewre"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_h471u"]
+
+[sub_resource type="Resource" id="Resource_drqbf"]
+script = ExtResource("1_fd4va")
+kind = 2
+value = 0.3
+
+[sub_resource type="Resource" id="Resource_iy8yf"]
+script = ExtResource("1_fd4va")
+kind = 3
+status = ExtResource("2_oewre")
+duration = 2
+
+[resource]
+script = ExtResource("3_h471u")
+id = &"combo_polinizacao_radiante"
+nome = "Polinização Radiante"
+descricao = "(Prevista: Borboleta + Abelha) Pólen dourado cura e fortalece."
+kind = 4
+target = 3
+damage_type = 7
+power = 0.0
+effects = Array[ExtResource("1_fd4va")]([SubResource("Resource_drqbf"), SubResource("Resource_iy8yf")])
+icon = "combo_polinizacao_radiante"

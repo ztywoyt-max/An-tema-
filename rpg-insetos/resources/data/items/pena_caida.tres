@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_rf4wo"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_64eu6"]
+
+[resource]
+script = ExtResource("2_64eu6")
+id = &"pena_caida"
+nome = "Pena Caída"
+descricao = "Uma pena maior que uma casa. Ainda quente."
+kind = 3
+preco = 0
+icone = "pena_caida"
+cor = Color(0.5411765, 0.41568628, 0.2901961, 1)

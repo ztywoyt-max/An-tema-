@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_o86r8"]
+[ext_resource type="Resource" path="res://resources/data/statuses/atordoado.tres" id="2_rk1ii"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_n0562"]
+
+[sub_resource type="Resource" id="Resource_o3cg6"]
+script = ExtResource("1_o86r8")
+kind = 3
+status = ExtResource("2_rk1ii")
+duration = 1
+chance = 0.4
+
+[resource]
+script = ExtResource("3_n0562")
+id = &"combo_tambor_guerra"
+nome = "Tambor de Guerra"
+descricao = "(Prevista: Cigarra + Besouro) Ressonância na carapaça atordoa todos."
+kind = 4
+target = 1
+damage_type = 5
+stat = 1
+power = 140.0
+effects = Array[ExtResource("1_o86r8")]([SubResource("Resource_o3cg6")])
+icon = "combo_tambor_guerra"

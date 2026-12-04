@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_25jol"]
+[ext_resource type="Resource" path="res://resources/data/statuses/marcado.tres" id="2_cs80e"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="3_tfgh5"]
+
+[sub_resource type="Resource" id="Resource_q6jsc"]
+script = ExtResource("1_25jol")
+kind = 3
+status = ExtResource("2_cs80e")
+duration = 2
+
+[resource]
+script = ExtResource("3_tfgh5")
+id = &"florada_mortal"
+nome = "Florada Mortal"
+descricao = "(Evolução) Pétalas-lâmina em todos os inimigos: Marca quem for atingido."
+target = 1
+damage_type = 1
+power = 120.0
+posture_power = 18.0
+energy_cost = 20
+effects = Array[ExtResource("1_25jol")]([SubResource("Resource_q6jsc")])
+reaches_air = true
+animation = &"skill"
+vfx = &"petalas"
+sfx = &"lamina"
+icon = "florada_mortal"

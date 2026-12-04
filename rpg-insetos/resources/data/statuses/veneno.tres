@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_aqxyy"]
+
+[resource]
+script = ExtResource("1_aqxyy")
+id = &"veneno"
+nome = "Veneno"
+descricao = "Perde vitalidade a cada turno. Acumula até 3 vezes."
+cor = Color(0.56078434, 0.81960785, 0.41568628, 1)
+duracao_padrao = 3
+max_acumulos = 3
+dano_por_turno = 0.05
+icone = "veneno"
+tag = &"veneno"

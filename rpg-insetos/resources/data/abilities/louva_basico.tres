@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_lidol"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_a413e"]
+
+[resource]
+script = ExtResource("2_a413e")
+id = &"louva_basico"
+nome = "Corte Raptorial"
+descricao = "Dois cortes rápidos com as patas raptoriais. Gera 15 de Foco."
+kind = 0
+damage_type = 1
+power = 55.0
+hits = 2
+posture_power = 9.0
+crit_bonus = 0.1
+resource_gain = 15
+reaches_air = true
+vfx = &"corte"
+sfx = &"lamina"
+camera = &"attack"
+icon = "louva_basico"

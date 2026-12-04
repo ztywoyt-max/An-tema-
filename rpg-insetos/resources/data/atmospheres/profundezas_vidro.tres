@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AtmosphereProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/atmosphere_profile.gd" id="1_87152"]
+
+[resource]
+script = ExtResource("1_87152")
+id = &"profundezas_vidro"
+nome = "Profundezas de Vidro"
+paleta = PackedColorArray(0.07450981, 0.14901961, 0.23529412, 1, 0.14117648, 0.3254902, 0.42745098, 1, 0.25490198, 0.56078434, 0.5882353, 1, 0.5019608, 0.8392157, 0.7647059, 1, 0.7372549, 0.9490196, 0.8666667, 1)
+sol_cor = Color(0.5, 0.85, 0.95, 1)
+sol_energia = 0.5
+ambiente_cor = Color(0.15, 0.32, 0.42, 1)
+ambiente_energia = 0.8
+exposicao = 1.1
+ceu_topo = Color(0.05, 0.12, 0.2, 1)
+ceu_horizonte = Color(0.25, 0.55, 0.6, 1)
+nevoa_cor = Color(0.12, 0.3, 0.38, 1)
+nevoa_densidade = 0.04
+glow_intensidade = 1.4
+tom = Color(0.5, 0.9, 1, 0.15)
+reflexo = Color(0.5, 0.95, 0.9, 0.9)
+sombra = Color(0.04, 0.1, 0.24, 0.8)
+recorte = Color(0.5, 1, 0.85, 0.7)
+umidade = 0.6
+temperatura = -0.5
+influencia_luz = 0.75
+particulas = &"bioluminescencia"
+ambiencia = &"caverna"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_7om4x"]
+[ext_resource type="Resource" path="res://resources/data/enemies/tesourinha.tres" id="2_3neya"]
+[ext_resource type="Resource" path="res://resources/data/enemies/percevejo.tres" id="3_v86ci"]
+[ext_resource type="Resource" path="res://resources/data/enemies/mosca_ladra.tres" id="4_u73rb"]
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="5_0eo1a"]
+
+[resource]
+script = ExtResource("5_0eo1a")
+id = &"enc_emboscada"
+nome = "Emboscada na Raiz"
+inimigos = Array[ExtResource("1_7om4x")]([ExtResource("2_3neya"), ExtResource("3_v86ci"), ExtResource("4_u73rb")])
+arena = &"sombra"
+objetivo = "Sobreviva à emboscada."

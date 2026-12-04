@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="1_n4026"]
+[ext_resource type="Resource" path="res://resources/data/enemies/mosca_ladra.tres" id="2_d4yce"]
+[ext_resource type="Resource" path="res://resources/data/enemies/tesourinha.tres" id="3_mqira"]
+[ext_resource type="Script" path="res://scripts/data/encounter_data.gd" id="4_4tjsd"]
+
+[resource]
+script = ExtResource("4_4tjsd")
+id = &"enc_mosca"
+nome = "Sombra Zumbidora"
+inimigos = Array[ExtResource("1_n4026")]([ExtResource("2_d4yce"), ExtResource("3_mqira")])
+objetivo = "Derrote os inimigos."

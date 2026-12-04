@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_7sxj0"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_cfddm"]
+
+[resource]
+script = ExtResource("2_cfddm")
+id = &"besouro_basico"
+nome = "Golpe de Chifre"
+descricao = "Cabeçada firme com o chifre. Gera 15 de Carapaça."
+kind = 0
+posture_power = 16.0
+resource_gain = 15
+reaches_air = true
+vfx = &"impacto"
+sfx = &"golpe_chifre"
+camera = &"attack"
+icon = "besouro_basico"

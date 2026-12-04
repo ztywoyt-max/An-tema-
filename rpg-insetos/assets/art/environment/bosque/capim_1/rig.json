@@ -1,0 +1,32 @@
+{
+ "id": "capim_1",
+ "size": [
+  640,
+  1740
+ ],
+ "origin": [
+  320.0,
+  1730
+ ],
+ "ppu": 150.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    640,
+    1740
+   ],
+   "pivot": [
+    320.0,
+    1730.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.35,
+   "translucency": 0.45
+  }
+ ],
+ "variants": {}
+}

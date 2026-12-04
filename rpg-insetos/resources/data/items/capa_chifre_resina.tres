@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_xrquw"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_h6b4c"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_tuvtn"]
+
+[sub_resource type="Resource" id="Resource_qk477"]
+script = ExtResource("1_xrquw")
+forca = 3.0
+postura = 10.0
+
+[resource]
+script = ExtResource("3_tuvtn")
+id = &"capa_chifre_resina"
+nome = "Capa de Resina para Chifre"
+descricao = "Resina endurecida moldada ao chifre torácico."
+kind = 1
+preco = 40
+icone = "capa_chifre_resina"
+cor = Color(0.8156863, 0.5411765, 0.22745098, 1)
+slot = &"cabeca"
+anatomia_req = Array[StringName]([&"chifre"])
+bonus = SubResource("Resource_qk477")

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="1_47nwn"]
+
+[resource]
+script = ExtResource("1_47nwn")
+id = &"sombra_sobre_a_vila"
+nome = "Sombra sobre a Vila"
+descricao = "Uma sombra cobre a Vila do Toco ao meio-dia. Algo enorme caça na clareira ao norte."
+etapas = PackedStringArray("Fale com a Anciã Ébano no Salão do Toco.", "Procure sinais da sombra na Trilha das Raízes (penas caídas).", "Leve as penas à Anciã Ébano.", "Siga até a Clareira do Sabiá e expulse o Devorador do Céu.", "Conte à Anciã Ébano o que aconteceu na clareira.")
+recompensa_xp = 120
+recompensa_seiva = 80
+recompensa_itens = {
+&"pingente_pena": 1
+}

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/status_data.gd" id="1_c67q2"]
+
+[resource]
+script = ExtResource("1_c67q2")
+id = &"guarda"
+nome = "Em guarda"
+descricao = "Recebe metade do dano até o próximo turno."
+cor = Color(0.627451, 0.7529412, 0.8784314, 1)
+positivo = true
+duracao_padrao = 1
+dano_recebido = 0.5
+icone = "guarda"
+tag = &"guarda"

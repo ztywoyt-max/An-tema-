@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="1_3rw87"]
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="2_hrmsb"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="3_nnkqa"]
+
+[sub_resource type="Resource" id="Resource_h8rie"]
+script = ExtResource("1_3rw87")
+agilidade = 1.0
+potencia = 3.0
+
+[resource]
+script = ExtResource("3_nnkqa")
+id = &"po_escamas_douradas"
+nome = "Pó de Escamas Douradas"
+descricao = "Escamas trocadas com borboletas mais velhas. Brilham ao sol."
+kind = 1
+preco = 40
+icone = "po_escamas_douradas"
+cor = Color(0.9411765, 0.8156863, 0.4392157, 1)
+slot = &"dorso"
+anatomia_req = Array[StringName]([&"asas_escamadas"])
+bonus = SubResource("Resource_h8rie")

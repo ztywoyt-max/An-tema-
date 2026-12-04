@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_h8e58"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_6e1cr"]
+
+[sub_resource type="Resource" id="Resource_ks4cg"]
+script = ExtResource("1_h8e58")
+kind = 2
+value = 0.3
+
+[resource]
+script = ExtResource("2_6e1cr")
+id = &"orvalho_puro"
+nome = "Orvalho Puro"
+descricao = "Cura 30% da vitalidade de todo o grupo."
+preco = 40
+icone = "orvalho_puro"
+cor = Color(0.65882355, 0.8784314, 0.9411765, 1)
+efeitos = Array[ExtResource("1_h8e58")]([SubResource("Resource_ks4cg")])
+alvo = 3
+uso_em_campo = true

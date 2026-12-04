@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="AtmosphereProfile" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/atmosphere_profile.gd" id="1_u48sv"]
+
+[resource]
+script = ExtResource("1_u48sv")
+id = &"mata_carmesim"
+nome = "Mata Carmesim"
+paleta = PackedColorArray(0.15686275, 0.11764706, 0.14901961, 1, 0.34509805, 0.13725491, 0.20392157, 1, 0.62352943, 0.22352941, 0.27058825, 1, 0.8392157, 0.41960785, 0.32156864, 1, 0.92156863, 0.6313726, 0.48235294, 1)
+sol_cor = Color(1, 0.56, 0.45, 1)
+sol_energia = 1.1
+ambiente_cor = Color(0.5, 0.2, 0.25, 1)
+ceu_topo = Color(0.34, 0.12, 0.18, 1)
+ceu_horizonte = Color(0.84, 0.42, 0.32, 1)
+nevoa_cor = Color(0.62, 0.22, 0.25, 1)
+nevoa_densidade = 0.025
+glow_intensidade = 1.1
+tom = Color(1, 0.5, 0.45, 0.15)
+reflexo = Color(1, 0.42, 0.34, 0.85)
+sombra = Color(0.25, 0.06, 0.16, 0.8)
+recorte = Color(1, 0.55, 0.45, 0.6)
+saturacao = 1.1
+temperatura = 0.35
+particulas = &"cinzas"
+ambiencia = &"carmesim"

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_b617f"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_re1v7"]
+
+[resource]
+script = ExtResource("2_re1v7")
+id = &"bote_absoluto"
+nome = "Bote Absoluto"
+descricao = "SUPREMA. Um único bote, rápido demais para ser visto. Crítico garantido; devastador contra alvos feridos."
+kind = 3
+damage_type = 2
+power = 330.0
+posture_power = 80.0
+crit_bonus = 1.0
+reaches_air = true
+execute_bonus = 1.0
+animation = &"skill"
+vfx = &"bote"
+sfx = &"bote"
+camera = &"supreme"
+icon = "bote_absoluto"

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_stdg3"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_4tlou"]
+
+[resource]
+script = ExtResource("2_4tlou")
+id = &"trocar_padrao"
+nome = "Muda de Padrão"
+descricao = "CROMATISMO. Reorganiza as escamas das asas. Não encerra o turno (uma vez por turno, 10 de Pigmento)."
+kind = 2
+target = 4
+damage_type = 7
+power = 0.0
+resource_cost = 10
+animation = &"cast"
+vfx = &"padrao"
+sfx = &"padrao"
+camera = &"self"
+melee = false
+icon = "trocar_padrao"

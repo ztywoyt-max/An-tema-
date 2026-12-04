@@ -1,0 +1,37 @@
+{
+ "id": "bau",
+ "size": [
+  560,
+  520
+ ],
+ "origin": [
+  280.0,
+  500
+ ],
+ "ppu": 220.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    560,
+    520
+   ],
+   "pivot": [
+    280.0,
+    500.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.5,
+   "emission": 0.0,
+   "emission_color": [
+    1.0,
+    0.75,
+    0.35
+   ]
+  }
+ ],
+ "variants": {}
+}

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_a5wvs"]
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="2_roer0"]
+
+[sub_resource type="Resource" id="Resource_g5sib"]
+script = ExtResource("1_a5wvs")
+kind = 1
+value = 60.0
+
+[resource]
+script = ExtResource("2_roer0")
+id = &"gota_nectar"
+nome = "Gota de Néctar"
+descricao = "Recupera 60 de vitalidade."
+preco = 12
+icone = "gota_nectar"
+cor = Color(0.9490196, 0.75686276, 0.30588236, 1)
+efeitos = Array[ExtResource("1_a5wvs")]([SubResource("Resource_g5sib")])
+uso_em_campo = true

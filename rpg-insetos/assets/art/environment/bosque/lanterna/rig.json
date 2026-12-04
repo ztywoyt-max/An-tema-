@@ -1,0 +1,37 @@
+{
+ "id": "lanterna",
+ "size": [
+  360,
+  980
+ ],
+ "origin": [
+  180.0,
+  960
+ ],
+ "ppu": 160.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    360,
+    980
+   ],
+   "pivot": [
+    180.0,
+    960.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.6,
+   "emission": 3.0,
+   "emission_color": [
+    1.0,
+    0.75,
+    0.35
+   ]
+  }
+ ],
+ "variants": {}
+}

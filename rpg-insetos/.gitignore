@@ -1,0 +1,9 @@
+# Godot
+.godot/
+*.translation
+/builds/
+/android/
+export_credentials.cfg
+*.tmp
+# Python
+__pycache__/

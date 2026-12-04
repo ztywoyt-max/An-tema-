@@ -1,0 +1,37 @@
+{
+ "id": "cogumelo_2",
+ "size": [
+  640,
+  700
+ ],
+ "origin": [
+  320.0,
+  680
+ ],
+ "ppu": 160.0,
+ "parts": [
+  {
+   "name": "main",
+   "rect": [
+    0,
+    0,
+    640,
+    700
+   ],
+   "pivot": [
+    320.0,
+    680.0
+   ],
+   "parent": null,
+   "z": 0,
+   "sheen": 0.5,
+   "emission": 0.0,
+   "emission_color": [
+    0.7,
+    1.0,
+    0.6
+   ]
+  }
+ ],
+ "variants": {}
+}

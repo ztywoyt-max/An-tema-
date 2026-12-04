@@ -1,0 +1,204 @@
+[gd_resource type="Resource" script_class="SpeciesData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/skill_node_data.gd" id="1_n2xnb"]
+[ext_resource type="Script" path="res://scripts/data/stat_block.gd" id="2_6ifqo"]
+[ext_resource type="Resource" path="res://resources/data/abilities/marca_cacador.tres" id="3_jw534"]
+[ext_resource type="Resource" path="res://resources/data/abilities/louva_basico.tres" id="4_8vnnf"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="5_e7bub"]
+[ext_resource type="Resource" path="res://resources/data/abilities/espreitar.tres" id="6_unioq"]
+[ext_resource type="Resource" path="res://resources/data/abilities/golpe_relampago.tres" id="7_ijvqn"]
+[ext_resource type="Resource" path="res://resources/data/abilities/laminas_cruzadas.tres" id="8_wfxxg"]
+[ext_resource type="Script" path="res://scripts/data/lineage_data.gd" id="9_68dkd"]
+[ext_resource type="Script" path="res://scripts/data/evolution_data.gd" id="10_y80kq"]
+[ext_resource type="Resource" path="res://resources/data/abilities/florada_mortal.tres" id="11_wvlnf"]
+[ext_resource type="Script" path="res://scripts/data/species_data.gd" id="12_yekwa"]
+[ext_resource type="Resource" path="res://resources/data/abilities/bote_absoluto.tres" id="13_d7vvn"]
+
+[sub_resource type="Resource" id="Resource_rtuad"]
+script = ExtResource("2_6ifqo")
+forca = 3.0
+
+[sub_resource type="Resource" id="Resource_a0l4t"]
+script = ExtResource("1_n2xnb")
+id = &"l_fio_raptorial"
+nome = "Fio Raptorial"
+descricao = "Força +3."
+bonus = SubResource("Resource_rtuad")
+
+[sub_resource type="Resource" id="Resource_hco34"]
+script = ExtResource("1_n2xnb")
+id = &"l_contra_ataque"
+nome = "Contra-ataque"
+descricao = "Aparar perfeitamente com 40+ de Foco desfere um contra-ataque."
+requisitos = Array[StringName]([&"l_fio_raptorial"])
+passiva = &"contra_ataque_louva"
+posicao = Vector2(-1, 1)
+
+[sub_resource type="Resource" id="Resource_tnf62"]
+script = ExtResource("1_n2xnb")
+id = &"l_marca"
+nome = "Marca do Caçador"
+descricao = "Aprende Marca do Caçador."
+requisitos = Array[StringName]([&"l_fio_raptorial"])
+habilidade = ExtResource("3_jw534")
+posicao = Vector2(1, 1)
+
+[sub_resource type="Resource" id="Resource_jck0f"]
+script = ExtResource("2_6ifqo")
+precisao = 4.0
+
+[sub_resource type="Resource" id="Resource_qkwtq"]
+script = ExtResource("1_n2xnb")
+id = &"l_olhos_compostos"
+nome = "Olhos Compostos"
+descricao = "Precisão +4 e +10% de crítico."
+bonus = SubResource("Resource_jck0f")
+passiva = &"critico_extra"
+posicao = Vector2(2, 0)
+
+[sub_resource type="Resource" id="Resource_w0xc8"]
+script = ExtResource("1_n2xnb")
+id = &"l_paciencia"
+nome = "Paciência"
+descricao = "+15 de Foco no início de cada turno."
+custo = 2
+requisitos = Array[StringName]([&"l_contra_ataque"])
+passiva = &"foco_paciencia"
+posicao = Vector2(-1, 2)
+
+[sub_resource type="Resource" id="Resource_u6co7"]
+script = ExtResource("2_6ifqo")
+vitalidade = 12.0
+agilidade = 3.0
+
+[sub_resource type="Resource" id="Resource_lb1gw"]
+script = ExtResource("1_n2xnb")
+id = &"l_exoesqueleto_leve"
+nome = "Exoesqueleto Leve"
+descricao = "Agilidade +3 e Vitalidade +12."
+requisitos = Array[StringName]([&"l_olhos_compostos"])
+bonus = SubResource("Resource_u6co7")
+posicao = Vector2(2, 1)
+
+[sub_resource type="Resource" id="Resource_vgrh1"]
+script = ExtResource("1_n2xnb")
+id = &"l_misericordia"
+nome = "Golpe de Misericórdia"
+descricao = "+25% de dano contra alvos abaixo de 30% de vida."
+custo = 2
+requisitos = Array[StringName]([&"l_marca"])
+passiva = &"execucao"
+posicao = Vector2(1, 2)
+
+[sub_resource type="Resource" id="Resource_3i6vv"]
+script = ExtResource("2_6ifqo")
+vitalidade = 92.0
+energia = 48.0
+forca = 16.0
+defesa = 10.0
+agilidade = 15.0
+precisao = 16.0
+resistencia = 9.0
+potencia = 9.0
+postura = 55.0
+
+[sub_resource type="Resource" id="Resource_kiuej"]
+script = ExtResource("2_6ifqo")
+vitalidade = 9.0
+energia = 2.8
+forca = 1.7
+defesa = 0.9
+agilidade = 1.3
+precisao = 1.4
+resistencia = 0.9
+potencia = 0.8
+postura = 3.0
+
+[sub_resource type="Resource" id="Resource_hg13a"]
+script = ExtResource("2_6ifqo")
+agilidade = 1.0
+precisao = 2.0
+
+[sub_resource type="Resource" id="Resource_sl1wu"]
+script = ExtResource("2_6ifqo")
+forca = 4.0
+agilidade = 3.0
+resistencia = 2.0
+
+[sub_resource type="Resource" id="Resource_p7cgj"]
+script = ExtResource("10_y80kq")
+id = &"louva_orquidea"
+nome = "Louva-orquídea"
+descricao = "O corpo floresce em lobos de pétala."
+nivel_req = 6
+bonus = SubResource("Resource_sl1wu")
+habilidades_novas = Array[ExtResource("5_e7bub")]([ExtResource("11_wvlnf")])
+variante_visual = "evo"
+mudanca_fisica = "Tégminas com lobos ornamentais de pétala e tíbias raptoriais mais largas, com 11 dentes."
+
+[sub_resource type="Resource" id="Resource_s7m4c"]
+script = ExtResource("9_68dkd")
+id = &"mantis"
+nome = "Louva-a-deus comum"
+descricao = "Equilíbrio entre lâmina e paciência."
+bonus = SubResource("Resource_hg13a")
+evolucoes = Array[ExtResource("10_y80kq")]([SubResource("Resource_p7cgj")])
+implementada = true
+
+[sub_resource type="Resource" id="Resource_0b8xy"]
+script = ExtResource("2_6ifqo")
+agilidade = 3.0
+
+[sub_resource type="Resource" id="Resource_gkysa"]
+script = ExtResource("9_68dkd")
+id = &"folha_seca"
+nome = "Louva-folha-seca"
+descricao = "Camuflagem perfeita: começa combates escondida. (Prevista)"
+bonus = SubResource("Resource_0b8xy")
+
+[sub_resource type="Resource" id="Resource_ykp2s"]
+script = ExtResource("2_6ifqo")
+defesa = 3.0
+
+[sub_resource type="Resource" id="Resource_m5fp5"]
+script = ExtResource("9_68dkd")
+id = &"espinho"
+nome = "Louva-espinho"
+descricao = "Espinhos ao longo do corpo: devolve dano corpo a corpo. (Prevista)"
+bonus = SubResource("Resource_ykp2s")
+
+[resource]
+script = ExtResource("12_yekwa")
+id = &"louva_deus"
+nome = "Louva-a-deus"
+nome_personagem = "Quina"
+descricao = "Louva-a-deus cor de marfim e celadon, com acentos rosados. Espera, mede, e então corta. Ninguém a vê se mover — só depois."
+cultura = "Os louva-a-deus vivem sozinhos e se encontram uma vez por estação para trocar histórias de caça em silêncio. Para eles, paciência é a forma mais alta de coragem."
+papel = "Caçadora / dano crítico"
+jogavel = true
+base = SubResource("Resource_3i6vv")
+crescimento = SubResource("Resource_kiuej")
+recurso_id = &"foco"
+recurso_nome = "Foco de Caça"
+recurso_descricao = "Sobe ao atacar, ao Espreitar e ao aparar golpes. O Golpe Relâmpago consome todo o Foco para um golpe proporcional."
+ataque_basico = ExtResource("4_8vnnf")
+habilidades_iniciais = Array[ExtResource("5_e7bub")]([ExtResource("6_unioq"), ExtResource("7_ijvqn"), ExtResource("8_wfxxg")])
+suprema = ExtResource("13_d7vvn")
+arvore = Array[ExtResource("1_n2xnb")]([SubResource("Resource_a0l4t"), SubResource("Resource_hco34"), SubResource("Resource_tnf62"), SubResource("Resource_qkwtq"), SubResource("Resource_w0xc8"), SubResource("Resource_lb1gw"), SubResource("Resource_vgrh1")])
+linhagens = Array[ExtResource("9_68dkd")]([SubResource("Resource_s7m4c"), SubResource("Resource_gkysa"), SubResource("Resource_m5fp5")])
+slots_equipamento = Array[StringName]([&"cabeca", &"dorso", &"membros", &"amuleto"])
+anatomia_tags = Array[StringName]([&"patas_raptoriais", &"tegminas", &"antenas", &"tarsos_robustos", &"olhos_compostos"])
+tags = Array[StringName]([&"solo", &"cacadora"])
+limitacoes = "Defesa baixa e pouca Resistência. Precisa de Foco para atingir o potencial máximo."
+afinidades = {
+0: 1.1,
+1: 0.9,
+3: 1.2
+}
+exploracao_habilidade = &"cortar"
+exploracao_nome = "Lâmina"
+exploracao_descricao = "Corta capins, teias e cipós que fecham caminhos."
+rig_costas = "res://assets/art/characters/louva_deus/costas"
+familia_anim = "louva"
+cor_tema = Color(0.78431374, 0.8784314, 0.65882355, 1)
+retrato = "louva_deus"

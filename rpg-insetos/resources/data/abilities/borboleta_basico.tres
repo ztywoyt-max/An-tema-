@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="AbilityData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effect_data.gd" id="1_n4gqs"]
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="2_mltil"]
+
+[resource]
+script = ExtResource("2_mltil")
+id = &"borboleta_basico"
+nome = "Rajada de Escamas"
+descricao = "Bate as asas e lança escamas afiadas. Gera 20 de Pigmento."
+kind = 0
+damage_type = 6
+stat = 1
+power = 95.0
+resource_gain = 20
+reaches_air = true
+vfx = &"escamas"
+sfx = &"asas"
+camera = &"attack"
+melee = false
+icon = "borboleta_basico"
