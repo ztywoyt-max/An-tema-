@@ -170,6 +170,7 @@ func _intro() -> void:
 		if e.is_boss():
 			boss = e
 	AudioDirector.set_state(&"chefe" if (encounter and encounter.chefe) else &"combate", 0.6)
+	AudioDirector.play_ambience(&"batalha", 1.2)
 	if boss:
 		ui.root.modulate.a = 0.0
 		boss.view.play("roar")

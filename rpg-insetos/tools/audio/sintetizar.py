@@ -11,6 +11,7 @@ Paleta sonora: madeira, quitina, folhas, asas, kalimba, cordas dedilhadas e arca
 um mundo pequeno e orgânico, sem sintetizadores "eletrônicos" óbvios.
 """
 import os
+import subprocess
 import sys
 import numpy as np
 import soundfile as sf
@@ -172,7 +173,16 @@ def save(kind, name, x, quality=0.45):
     x = np.asarray(x, dtype=np.float64)
     x = np.clip(x, -1.0, 1.0)
     path = os.path.join(d, name + '.ogg')
-    sf.write(path, x.astype(np.float32), SR, format='OGG', subtype='VORBIS')
+    if x.shape[0] < SR * 8:
+        sf.write(path, x.astype(np.float32), SR, format='OGG', subtype='VORBIS')
+        return path
+    # o codificador Vorbis da libsndfile falha com arquivos longos: usa WAV temporário + ffmpeg
+    tmp = path[:-4] + '.tmp.wav'
+    sf.write(tmp, x.astype(np.float32), SR, subtype='FLOAT')
+    q = max(0, min(10, int(round(quality * 10))))
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', tmp, '-c:a', 'libvorbis',
+                    '-q:a', str(q), path], check=True)
+    os.remove(tmp)
     return path
 
 
@@ -561,11 +571,11 @@ def rustle(n, density=0.6, seed=0):
     r = np.random.default_rng(seed)
     y = np.zeros(n)
     for _ in range(int(density * n / SR * 3)):
-        d = r.uniform(0.15, 0.6)
+        d = min(r.uniform(0.15, 0.6), n / SR * 0.8)
         k = n_of(d)
         g = hp(noise(k, 'white', r), r.uniform(1500, 3500)) * env_adsr(k, d * 0.3, 0.1, 0.6, d * 0.5)
         g *= (r.random(k) < 0.25)  # crepitar de folhas
-        place(y, lp(g, 9000) * r.uniform(0.2, 0.6), r.uniform(0, n / SR - d))
+        place(y, lp(g, 9000) * r.uniform(0.2, 0.6), r.uniform(0, max(0.001, n / SR - d)))
     return y
 
 
@@ -744,7 +754,7 @@ def leaf_step(seed):
     r = np.random.default_rng(seed)
     n = n_of(0.16)
     x = bp(noise(n, 'white', r), 1200, 6000) * env_exp(n, 0.035) * (r.random(n) < 0.5)
-    return lp(x, 7000) * 0.5 + thud(180, 90, 0.08, 0.15)
+    return mix(lp(x, 7000) * 0.5, thud(180, 90, 0.08, 0.15))
 
 
 def blip(f0, f1, d=0.07, level=0.5, shape='sine'):

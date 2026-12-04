@@ -104,6 +104,7 @@ func _dev_setup() -> void:
 
 func _dev_tour() -> void:
 	var dt := float(Dev.arg("tour-intervalo", "4"))
+	player.control_enabled = false   # só observa: inimigos não engajam durante o passeio
 	for stop in Dev.arg("tour").split(";", false):
 		var p := stop.split(",")
 		var yaw := deg_to_rad(float(p[2]) if p.size() > 2 else 0.0)

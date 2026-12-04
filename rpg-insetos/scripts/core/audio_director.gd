@@ -5,9 +5,12 @@ const MUSIC_DIR := "res://assets/audio/music/"
 const SFX_DIR := "res://assets/audio/sfx/"
 const AMB_DIR := "res://assets/audio/ambience/"
 
+## Faixas que tocam uma vez (as demais e todas as ambiências repetem em laço).
+const ONE_SHOT_TRACKS := [&"vitoria", &"derrota"]
+
 ## Estado -> faixa. Estados: menu, vila, exploracao, perigo, combate, chefe, vitoria, derrota.
 var state_tracks := {
-	&"menu": &"menu", &"vila": &"exploracao", &"exploracao": &"exploracao", &"perigo": &"perigo",
+	&"menu": &"menu", &"vila": &"vila", &"exploracao": &"exploracao", &"perigo": &"perigo",
 	&"combate": &"combate", &"chefe": &"chefe", &"vitoria": &"vitoria", &"derrota": &"derrota",
 }
 
@@ -58,6 +61,13 @@ func _load(path: String) -> AudioStream:
 		s = load(path)
 	_cache[path] = s
 	return s
+
+
+func _set_loop(st: AudioStream, on: bool) -> void:
+	if st is AudioStreamOggVorbis:
+		(st as AudioStreamOggVorbis).loop = on
+	elif st is AudioStreamWAV:
+		(st as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD if on else AudioStreamWAV.LOOP_DISABLED
 
 
 func _sfx_stream(sfx_name: StringName) -> AudioStream:
@@ -123,6 +133,7 @@ func play_music(track: StringName, fade: float = 1.6) -> void:
 	if track == _current_track and _music[_active].playing:
 		return
 	var st := _load(MUSIC_DIR + String(track) + ".ogg")
+	_set_loop(st, not (track in ONE_SHOT_TRACKS))
 	_current_track = track
 	var old := _music[_active]
 	_active = 1 - _active
@@ -158,6 +169,7 @@ func play_ambience(amb: StringName, fade: float = 2.0) -> void:
 		return
 	_current_amb = amb
 	var st := _load(AMB_DIR + String(amb) + ".ogg")
+	_set_loop(st, true)
 	var tw := create_tween()
 	tw.tween_property(_ambience, "volume_db", -40.0, fade * 0.5)
 	tw.tween_callback(func():
