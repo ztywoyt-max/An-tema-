@@ -131,6 +131,8 @@ func _open_page(id: String) -> void:
 		c.queue_free()
 	for k in _tab_buttons:
 		(_tab_buttons[k] as Button).add_theme_color_override("font_color", UIKit.AMBER_LIGHT if k == id else UIKit.INK)
+	if _tab_buttons.has(id) and not (_tab_buttons[id] as Button).has_focus():
+		(_tab_buttons[id] as Button).grab_focus()
 	var page: Control
 	match id:
 		"grupo": page = _page_party()

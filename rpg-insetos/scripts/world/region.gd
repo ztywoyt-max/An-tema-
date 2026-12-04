@@ -118,6 +118,9 @@ func _dev_tour() -> void:
 		camera.snap()
 		_update_zone(false)
 		await get_tree().create_timer(dt).timeout
+		Dev.capture("tour")
+	if Dev.args.has("sair-ao-fim"):
+		get_tree().quit()
 
 
 ## --falar=<id do NPC>: conversa com o NPC logo depois de carregar (capturas de diálogo).
@@ -163,6 +166,9 @@ func _dev_pause_tour() -> void:
 	for tab in Dev.arg("pausa").split(",", false):
 		pm.dev_open(tab)
 		await get_tree().create_timer(dt, true, false, true).timeout
+		Dev.capture(tab)
+	if Dev.args.has("sair-ao-fim"):
+		get_tree().quit()
 
 
 ## Implementar nas regiões: cenário, área caminhável, NPCs, inimigos, zonas e gatilhos.
@@ -689,6 +695,9 @@ func open_pause() -> void:
 	add_child(pm)
 	await pm.tree_exited
 	busy = false
+	# A pausa também sai da árvore quando a região está sendo trocada ou o jogo fecha.
+	if not is_inside_tree() or not player.is_inside_tree():
+		return
 	player.rebuild()
 	hud.refresh_party()
 	hud.refresh_objective()

@@ -62,6 +62,8 @@ func rebuild() -> void:
 func _reset_followers() -> void:
 	_follower_pos.clear()
 	_trail.clear()
+	if not is_inside_tree():
+		return
 	var back := -facing
 	var side := Vector3(-facing.z, 0, facing.x)
 	for i in range(1, _rigs.size()):
@@ -165,6 +167,9 @@ func _trail_point(dist: float) -> Vector3:
 
 
 func _update_followers(delta: float) -> void:
+	if _follower_pos.size() < _rigs.size() - 1:
+		_reset_followers()   # o grupo foi remontado fora da árvore
+		return
 	for i in range(1, _rigs.size()):
 		var r := _rigs[i]
 		var goal := _trail_point(FOLLOW_GAP * i)

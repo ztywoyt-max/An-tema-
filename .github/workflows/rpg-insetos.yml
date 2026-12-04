@@ -1,0 +1,134 @@
+# RPG dos insetos ("Sob a Relva", título provisório): testa e exporta a fatia vertical.
+# Roda a cada push que mexe em rpg-insetos/ (ou manualmente) e anexa ao run, como artefatos:
+#   - SobARelva-windows.zip   (executável Windows x86_64, pacote embutido)
+#   - SobARelva-android.apk   (Android arm64, assinado; ver nota da chave abaixo)
+#   - SobARelva-projeto.zip   (projeto Godot completo, sem a pasta .godot)
+#   - testes.log / capturas   (resultado dos testes e capturas reais do jogo)
+# Não cria releases: o launcher do ANÁTEMA usa as releases deste repositório.
+name: RPG dos insetos
+
+on:
+  push:
+    paths:
+      - 'rpg-insetos/**'
+      - '.github/workflows/rpg-insetos.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: rpg-insetos-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  exportar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: rpg-insetos
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar Godot e modelos de exportação
+        run: |
+          set -e
+          V=$GODOT_VERSION
+          mkdir -p ~/godot && cd ~/godot
+          curl -fsSL --retry 4 -o godot.zip "https://github.com/godotengine/godot/releases/download/${V}-stable/Godot_v${V}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && mv Godot_v${V}-stable_linux.x86_64 godot && chmod +x godot
+          curl -fsSL --retry 4 -o tpl.tpz "https://github.com/godotengine/godot/releases/download/${V}-stable/Godot_v${V}-stable_export_templates.tpz"
+          unzip -q tpl.tpz
+          mkdir -p ~/.local/share/godot/export_templates/${V}.stable
+          mv templates/* ~/.local/share/godot/export_templates/${V}.stable/
+          echo "$HOME/godot" >> "$GITHUB_PATH"
+
+      - name: Importar recursos
+        run: godot --headless --path . --import || godot --headless --path . --import
+
+      - name: Verificar scripts
+        run: godot --headless --path . res://tools/godot/verificar.tscn
+
+      - name: Testes automáticos
+        run: |
+          godot --headless --path . res://tests/test_runner.tscn 2>&1 | tee testes.log
+          grep -q "0 falharam" testes.log
+
+      - name: Exportar Windows
+        run: |
+          mkdir -p builds/windows
+          godot --headless --path . --export-release "Windows" builds/windows/SobARelva.exe
+          test -s builds/windows/SobARelva.exe
+          cd builds/windows && zip -q -9 ../SobARelva-windows.zip SobARelva.exe
+
+      - name: Exportar Android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_USER: ${{ secrets.ANDROID_KEYSTORE_USER }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -e
+          mkdir -p builds/android ~/.config/godot
+          # Chave: se os segredos ANDROID_KEYSTORE_* existirem, usa a chave da loja; senão gera uma
+          # chave de teste (APKs de runs diferentes não se atualizam por cima: desinstale antes).
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > ~/release.keystore
+            KU="$KEYSTORE_USER"; KP="$KEYSTORE_PASS"
+          else
+            keytool -genkeypair -v -keystore ~/release.keystore -storepass android -alias androiddebugkey \
+              -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+            KU=androiddebugkey; KP=android
+          fi
+          cat > ~/.config/godot/editor_settings-4.7.tres <<EOF
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_SDK_ROOT"
+          export/android/java_sdk_path = "$JAVA_HOME_17_X64"
+          export/android/debug_keystore = "$HOME/release.keystore"
+          export/android/debug_keystore_user = "$KU"
+          export/android/debug_keystore_pass = "$KP"
+          EOF
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$HOME/release.keystore"
+          export GODOT_ANDROID_KEYSTORE_RELEASE_USER="$KU"
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$KP"
+          godot --headless --path . --export-release "Android" builds/android/SobARelva.apk
+          test -s builds/android/SobARelva.apk
+          cp builds/android/SobARelva.apk builds/SobARelva-android.apk
+
+      - name: Empacotar projeto
+        run: |
+          cd ..
+          zip -q -r rpg-insetos/builds/SobARelva-projeto.zip rpg-insetos \
+            -x 'rpg-insetos/.godot/*' 'rpg-insetos/builds/*' '*/__pycache__/*'
+
+      - name: Capturas reais (Xvfb)
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-vulkan-drivers > /dev/null
+          mkdir -p builds/capturas
+          xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --audio-driver Dummy -- \
+            --capturar=$PWD/builds/capturas/menu --capturar-em="8" --sair-apos=9 || true
+          xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --audio-driver Dummy res://scenes/battle/battle.tscn -- \
+            --encontro=enc_devorador --perfil=1 --capturar=$PWD/builds/capturas/chefe --capturar-em="14" --sair-apos=15 || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SobARelva-windows
+          path: rpg-insetos/builds/SobARelva-windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SobARelva-android
+          path: rpg-insetos/builds/SobARelva-android.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SobARelva-projeto
+          path: rpg-insetos/builds/SobARelva-projeto.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: SobARelva-testes-e-capturas
+          path: |
+            rpg-insetos/testes.log
+            rpg-insetos/builds/capturas

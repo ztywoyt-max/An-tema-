@@ -53,6 +53,29 @@ func _ready() -> void:
 		_pool3d.append(s3)
 
 
+func _notification(what: int) -> void:
+	# Ao fechar o jogo, para tudo antes do servidor de áudio desligar (evita reprodução órfã).
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_EXIT_TREE:
+		stop_all()
+
+
+func stop_all() -> void:
+	if _music_tween and _music_tween.is_valid():
+		_music_tween.kill()
+	for p in _music:
+		p.stop()
+		p.stream = null
+	if _ambience:
+		_ambience.stop()
+		_ambience.stream = null
+	for s in _pool:
+		s.stop()
+	for s3 in _pool3d:
+		s3.stop()
+	_current_track = &""
+	_current_amb = &""
+
+
 func _load(path: String) -> AudioStream:
 	if _cache.has(path):
 		return _cache[path]
