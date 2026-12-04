@@ -37,7 +37,7 @@ estão em `capturas/`.
 | Passeio por 9 pontos do Bosque Âmbar | vila, trilha, Raízes Sombrias, poça de orvalho, clareira; `02`–`06` |
 | Conversa com a Anciã Ébano | câmera por cima do ombro, retrato, opções; `07_dialogo.jpg` |
 | Batalha comum e chefe | menu de comandos ao lado do herói ativo, ordem de turnos, barras; `08`, `09` |
-| Batalha automática (percevejo) | heróis agindo sozinhos, ataques e reações; `10_*.jpg` |
+| Batalha automática (percevejo-escudo e mosca-ladra), até a vitória | ataques inimigos com status, habilidades, golpe combinado, tela de vitória; `10a`–`10d` |
 | Pausa: as 9 abas | Grupo, Inventário, Equipamento, Habilidades, Evoluções, Bestiário, Mapa, Diário, Salvar; `11`–`19` |
 | Configurações | `20_configuracoes.jpg` |
 
@@ -59,7 +59,9 @@ Depois das correções, a pausa (abrir abas, fechar, sair) roda sem nenhum erro 
 |---|---|
 | Windows (`--export-release "Windows"`) | `SobARelva.exe` gerado sem erro (≈160 MB, pacote embutido) |
 | Android (`--export-release "Android"`) | `SobARelva.apk` gerado sem erro (≈82 MB, arm64-v8a); assinatura conferida com `apksigner verify`: esquema v2 válido |
-| Pacote do jogo exportado | executado com `godot --main-pack` no Linux: abre a abertura e o menu normalmente |
+| Pacote do jogo exportado (mesmo conteúdo do EXE) | executado com `godot --main-pack` no Linux: abertura e menu principal normais, sem erros nem avisos no registro |
+
+O plugin Oficina, os testes, as ferramentas e esta pasta `docs/` ficam fora dos pacotes exportados.
 
 ## Não testado
 
