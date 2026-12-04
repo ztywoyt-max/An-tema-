@@ -125,3 +125,7 @@ atmo_wind={
 "type": "vec4",
 "value": Vector4(1, 0, 0.35, 1.2)
 }
+prop_near_fade={
+"type": "float",
+"value": 0.0
+}

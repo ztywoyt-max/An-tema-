@@ -1,0 +1,39 @@
+{
+ "falantes": {
+  "taruma": {
+   "nome": "Tarumã",
+   "rig": "res://assets/art/characters/besouro/costas"
+  },
+  "aurelia": {
+   "nome": "Aurélia",
+   "rig": "res://assets/art/characters/borboleta/costas"
+  },
+  "quina": {
+   "nome": "Quina",
+   "rig": "res://assets/art/characters/louva_deus/costas"
+  }
+ },
+ "inicio": "a",
+ "nos": {
+  "a": {
+   "quem": "narrador",
+   "fala": [
+    "A trilha se abre numa clareira de terra batida. Sementes espalhadas. Penas por toda parte, cada uma do tamanho de uma ponte.",
+    "O vento muda. As folhas se curvam todas para o mesmo lado."
+   ],
+   "ir": "b"
+  },
+  "b": {
+   "quem": "aurelia",
+   "fala": "Está vindo. Sinto nas asas — o ar inteiro está sendo puxado para cima.",
+   "ir": "c"
+  },
+  "c": {
+   "quem": "taruma",
+   "fala": "Formação! Eu seguro a frente. Quina, nas pernas dele. Aurélia, mantenha a gente de pé!",
+   "acao": [
+    "evento:chefe"
+   ]
+  }
+ }
+}

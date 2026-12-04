@@ -1,0 +1,61 @@
+{
+ "falantes": {
+  "taruma": {
+   "nome": "Tarumã",
+   "rig": "res://assets/art/characters/besouro/costas"
+  },
+  "aurelia": {
+   "nome": "Aurélia",
+   "rig": "res://assets/art/characters/borboleta/costas"
+  },
+  "quina": {
+   "nome": "Quina",
+   "rig": "res://assets/art/characters/louva_deus/costas"
+  }
+ },
+ "inicio": "fechado",
+ "inicios": [
+  {
+   "cond": "flag:vila_salva",
+   "no": "heroi"
+  },
+  {
+   "cond": "flag:portao_liberado",
+   "no": "aberto"
+  }
+ ],
+ "nos": {
+  "fechado": {
+   "quem": "",
+   "fala": [
+    "Alto! Desde a sombra, o portão norte está fechado. Ordem da Anciã Ébano.",
+    "Querem passar? Falem com ela no Salão do Toco, a casa-cogumelo a oeste. Sem a palavra dela, nem uma formiga sai."
+   ]
+  },
+  "aberto": {
+   "quem": "",
+   "fala": [
+    "A Anciã mandou abrir para vocês. Que a colônia os proteja.",
+    "Um conselho de soldado: tesourinhas guardam a fresta logo depois da raiz. Se chegarem por trás delas, golpeiem primeiro."
+   ],
+   "opcoes": [
+    {
+     "texto": "Alguma outra dica sobre a trilha?",
+     "ir": "dica"
+    },
+    {
+     "texto": "Obrigado, Cabo.",
+     "ir": "fim"
+    }
+   ]
+  },
+  "dica": {
+   "quem": "",
+   "fala": "Há cascas soltas e capinzais fechando trilhas antigas. Um chifre forte ou uma lâmina abrem passagem. E não confiem em sombra parada nas raízes escuras."
+  },
+  "heroi": {
+   "quem": "",
+   "fala": "Bate-pernas! Digo, bem-vindos! A colônia inteira já sabe o que fizeram na clareira."
+  }
+ }
+}

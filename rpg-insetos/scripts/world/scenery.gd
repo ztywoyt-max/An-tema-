@@ -112,7 +112,8 @@ static func ground(parent: Node, rect: Rect2, paths: Array = [], patches: Array 
 	m.set_shader_parameter("tex_path", PaintedRig3D._tex(TERRAIN_DIR + "trilha.png"))
 	m.set_shader_parameter("tex_path_n", PaintedRig3D._tex(TERRAIN_DIR + "trilha_n.png"))
 	m.set_shader_parameter("variation", noise_texture(0.03, 256, int(opts.get("seed", 5))))
-	m.set_shader_parameter("splat", make_splat(rect, paths, patches, int(opts.get("seed", 5)), opts.get("moss", 0.35)))
+	m.set_shader_parameter("splat", cached_splat(String(opts.get("splat_cache", "")), rect, paths, patches,
+		int(opts.get("seed", 5)), opts.get("moss", 0.35), int(opts.get("splat_res", 160))))
 	m.set_shader_parameter("splat_rect", Vector4(rect.position.x, rect.position.y, rect.size.x, rect.size.y))
 	m.set_shader_parameter("tile", float(opts.get("tile", 0.16)))
 	m.set_shader_parameter("tint", opts.get("tint", Color(1, 1, 1)))
@@ -134,6 +135,21 @@ static func ground(parent: Node, rect: Rect2, paths: Array = [], patches: Array 
 		body.add_child(cs)
 		parent.add_child(body)
 	return mi
+
+
+## Mapa de pintura com cache: regiões grandes gravam o PNG em assets/art/environment/terreno/splat_<nome>.png
+## na primeira execução pelo editor/projeto (o arquivo vai junto no repositório e nas exportações).
+static func cached_splat(cache_name: String, rect: Rect2, paths: Array, patches: Array, seed_v: int,
+		moss_amount: float, res: int) -> Texture2D:
+	if cache_name == "":
+		return make_splat(rect, paths, patches, seed_v, moss_amount, res)
+	var path := TERRAIN_DIR + "splat_" + cache_name + ".png"
+	if ResourceLoader.exists(path):
+		return load(path)
+	var tex := make_splat(rect, paths, patches, seed_v, moss_amount, res)
+	if OS.has_feature("editor") or not OS.has_feature("template"):
+		tex.get_image().save_png(ProjectSettings.globalize_path(path))
+	return tex
 
 
 ## Gera o mapa de pintura do chão (R musgo, G trilha, B umidade) a partir de caminhos e manchas.

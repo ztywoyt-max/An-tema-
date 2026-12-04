@@ -1,0 +1,78 @@
+{
+ "falantes": {
+  "taruma": {
+   "nome": "Tarumã",
+   "rig": "res://assets/art/characters/besouro/costas"
+  },
+  "aurelia": {
+   "nome": "Aurélia",
+   "rig": "res://assets/art/characters/borboleta/costas"
+  },
+  "quina": {
+   "nome": "Quina",
+   "rig": "res://assets/art/characters/louva_deus/costas"
+  }
+ },
+ "inicio": "aflita",
+ "inicios": [
+  {
+   "cond": "missao_feita:pintinha_sumiu",
+   "no": "grata"
+  },
+  {
+   "cond": "missao:pintinha_sumiu==1",
+   "no": "alivio"
+  },
+  {
+   "cond": "missao:pintinha_sumiu==0",
+   "no": "lembrete"
+  }
+ ],
+ "nos": {
+  "aflita": {
+   "quem": "",
+   "fala": [
+    "Vocês vão para a trilha? Por favor... minha caçula, Pintinha, foi brincar perto das raízes ontem e não voltou.",
+    "Ela é pequena, tem só duas pintas ainda. Gosta de se esconder atrás do capinzal alto, onde a gente não alcança."
+   ],
+   "opcoes": [
+    {
+     "texto": "Vamos encontrá-la.",
+     "acao": [
+      "missao:iniciar:pintinha_sumiu"
+     ],
+     "ir": "promessa"
+    },
+    {
+     "texto": "Faremos o possível.",
+     "acao": [
+      "missao:iniciar:pintinha_sumiu"
+     ],
+     "ir": "promessa"
+    }
+   ]
+  },
+  "promessa": {
+   "quem": "quina",
+   "fala": "Capinzal alto? Deixe comigo. Minhas lâminas abrem qualquer cortina de capim."
+  },
+  "lembrete": {
+   "quem": "",
+   "fala": "Alguma notícia da Pintinha? O capinzal fica à direita da trilha, depois da fresta das tesourinhas..."
+  },
+  "alivio": {
+   "quem": "",
+   "fala": [
+    "Ela está bem? Ela está bem! Ah, céus de folha...",
+    "Tomem, por favor. Tarsos de cera — minha avó dizia que dão passos que não escorregam."
+   ],
+   "acao": [
+    "missao:concluir:pintinha_sumiu"
+   ]
+  },
+  "grata": {
+   "quem": "",
+   "fala": "Pintinha não para de contar sobre a \"louva-a-deus gigante que cortou o mundo\". Obrigada, de verdade."
+  }
+ }
+}

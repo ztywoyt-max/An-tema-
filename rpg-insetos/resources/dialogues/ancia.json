@@ -1,0 +1,186 @@
+{
+ "falantes": {
+  "taruma": {
+   "nome": "Tarumã",
+   "rig": "res://assets/art/characters/besouro/costas"
+  },
+  "aurelia": {
+   "nome": "Aurélia",
+   "rig": "res://assets/art/characters/borboleta/costas"
+  },
+  "quina": {
+   "nome": "Quina",
+   "rig": "res://assets/art/characters/louva_deus/costas"
+  },
+  "ancia": {
+   "nome": "Anciã Ébano",
+   "rig": "res://assets/art/npcs/ancia"
+  }
+ },
+ "inicio": "encontro",
+ "inicios": [
+  {
+   "cond": "missao_feita:sombra_sobre_a_vila",
+   "no": "depois"
+  },
+  {
+   "cond": "missao:sombra_sobre_a_vila==4",
+   "no": "relato"
+  },
+  {
+   "cond": "missao:sombra_sobre_a_vila==3",
+   "no": "lembrete_clareira"
+  },
+  {
+   "cond": "missao:sombra_sobre_a_vila==2",
+   "no": "penas"
+  },
+  {
+   "cond": "missao:sombra_sobre_a_vila==1",
+   "no": "lembrete_trilha"
+  }
+ ],
+ "nos": {
+  "encontro": {
+   "quem": "ancia",
+   "fala": [
+    "Tarumã. Aurélia. Quina. Que bom que vieram antes do meio-dia... a sombra costuma voltar quando o sol fica a pino.",
+    "Sou velha o bastante para lembrar do último inverno longo. Nunca vi nada assim. Uma asa que apaga o sol inteiro."
+   ],
+   "opcoes": [
+    {
+     "texto": "O que exatamente a senhora viu?",
+     "ir": "viu"
+    },
+    {
+     "texto": "Onde as operárias desapareceram?",
+     "ir": "onde"
+    },
+    {
+     "texto": "Diga o que precisa de nós.",
+     "ir": "pedido"
+    }
+   ]
+  },
+  "viu": {
+   "quem": "ancia",
+   "fala": [
+    "Primeiro o vento mudou. As folhas do teto se curvaram todas para o mesmo lado, como se respirassem fundo.",
+    "Depois, o escuro. E um grito tão alto que a resina das paredes rachou. Era um grito com bico, filhos. Com bico."
+   ],
+   "opcoes": [
+    {
+     "texto": "Onde as operárias desapareceram?",
+     "ir": "onde"
+    },
+    {
+     "texto": "Diga o que precisa de nós.",
+     "ir": "pedido"
+    }
+   ]
+  },
+  "onde": {
+   "quem": "ancia",
+   "fala": "Na Trilha das Raízes, a caminho da Clareira do Sabiá. A colheita de sementes daquela clareira alimenta metade da vila.",
+   "opcoes": [
+    {
+     "texto": "O que exatamente a senhora viu?",
+     "ir": "viu"
+    },
+    {
+     "texto": "Diga o que precisa de nós.",
+     "ir": "pedido"
+    }
+   ]
+  },
+  "pedido": {
+   "quem": "ancia",
+   "fala": [
+    "Sigam pela Trilha das Raízes. Procurem sinais: o que cai de uma criatura dessas não passa despercebido.",
+    "Tragam-me o que encontrarem. Um inimigo que se conhece é metade de um inimigo. Vou avisar o Cabo Saúva para abrir o portão."
+   ],
+   "ir": "aceite"
+  },
+  "aceite": {
+   "quem": "taruma",
+   "fala": "Pode contar conosco, Anciã. Nenhuma sombra vai pousar nesta vila enquanto eu tiver chifre.",
+   "acao": [
+    "missao:etapa:sombra_sobre_a_vila:1",
+    "flag:portao_liberado"
+   ]
+  },
+  "lembrete_trilha": {
+   "quem": "ancia",
+   "fala": "A Trilha das Raízes começa no portão norte. Procurem sinais da sombra... e voltem inteiros."
+  },
+  "penas": {
+   "quem": "ancia",
+   "fala": [
+    "Penas... Deixem-me ver. Cada uma é mais longa que a minha casa.",
+    "Isto é de um sabiá, filhos. Um pássaro jovem e faminto. Aprendeu que a clareira tem comida fácil — e nós somos a comida.",
+    "Não podemos vencer um céu. Mas podemos ensiná-lo a ter medo de nós. Vão até a clareira e façam esse pássaro desistir."
+   ],
+   "acao": [
+    "item:tirar:pena_caida:3",
+    "missao:etapa:sombra_sobre_a_vila:3"
+   ],
+   "ir": "penas_b"
+  },
+  "penas_b": {
+   "quem": "quina",
+   "fala": "Um pássaro não tem carapaça nas asas. Se ele pousar perto do chão, é ali que eu corto.",
+   "ir": "penas_c"
+  },
+  "penas_c": {
+   "quem": "ancia",
+   "fala": "E se alguém de vocês for levado no bico, os outros não hesitem. Ataquem o bico. Ele solta."
+  },
+  "lembrete_clareira": {
+   "quem": "ancia",
+   "fala": "A Clareira do Sabiá fica no fim da trilha, depois da raiz grande. Descansem na flor antes de seguir."
+  },
+  "relato": {
+   "quem": "ancia",
+   "fala": [
+    "Vocês voltaram. Todos os três. Ouvi o grito dele daqui — mas desta vez era um grito de fuga.",
+    "O Devorador vai lembrar desta clareira como um lugar que morde. É assim que os pequenos sobrevivem aos grandes.",
+    "Levem isto. Uma pena do próprio céu, pendurada num fio de seda. Que lembre vocês de que nada é grande demais."
+   ],
+   "acao": [
+    "missao:concluir:sombra_sobre_a_vila",
+    "flag:vila_salva"
+   ],
+   "ir": "relato_b"
+  },
+  "relato_b": {
+   "quem": "aurelia",
+   "fala": "E as operárias da colheita, Anciã? Acha que...",
+   "ir": "relato_c"
+  },
+  "relato_c": {
+   "quem": "ancia",
+   "fala": "Encontraram o caminho de casa pelas raízes, ao amanhecer. Assustadas, mas vivas. A vila deve isso a vocês."
+  },
+  "depois": {
+   "quem": "ancia",
+   "fala": [
+    "A vila dorme tranquila outra vez. Mas o bosque é maior que esta clareira, e o céu é maior que o bosque.",
+    "Quando quiserem ir além das raízes, venham falar comigo. Há histórias sobre o Mar de Orvalho que nunca contei a ninguém."
+   ],
+   "opcoes": [
+    {
+     "texto": "Conte uma dessas histórias.",
+     "ir": "historia"
+    },
+    {
+     "texto": "Até logo, Anciã.",
+     "ir": "fim"
+    }
+   ]
+  },
+  "historia": {
+   "quem": "ancia",
+   "fala": "Dizem que, depois da poça grande, as libélulas constroem cidades de vidro sobre a água. Um dia vocês verão. (Fim da fatia vertical.)"
+  }
+ }
+}

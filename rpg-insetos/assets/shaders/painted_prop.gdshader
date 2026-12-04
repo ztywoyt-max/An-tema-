@@ -8,6 +8,12 @@ uniform float alpha_cut : hint_range(0.0, 1.0) = 0.5;
 uniform float sway = 0.0;          // amplitude do vento (0 = rígido)
 uniform float sway_phase = 0.0;
 uniform float flat_on_ground = 0.0; // 1 = decalque deitado (folha caída): balança pouco e no plano
+// Exploração: cartões muito perto da câmera se dissolvem em pontilhado para não tapar o grupo.
+global uniform float prop_near_fade;
+
+float prop_dither(vec2 p) {
+	return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715))));
+}
 
 void vertex() {
 	if (sway > 0.0) {
@@ -26,6 +32,12 @@ void vertex() {
 void fragment() {
 	vec3 albedo; float alpha; vec3 nm; float rough; vec3 emi; vec3 back;
 	insect_fragment(UV, VIEW, albedo, alpha, nm, rough, emi, back);
+	if (prop_near_fade > 0.0 && flat_on_ground < 0.5) {
+		float f = smoothstep(prop_near_fade * 0.45, prop_near_fade, length(VERTEX));
+		if (f < prop_dither(FRAGCOORD.xy)) {
+			discard;
+		}
+	}
 	ALBEDO = albedo;
 	ALPHA = alpha;
 	ALPHA_SCISSOR_THRESHOLD = alpha_cut;

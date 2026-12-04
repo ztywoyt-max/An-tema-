@@ -1,0 +1,33 @@
+{
+ "falantes": {
+  "taruma": {
+   "nome": "Tarumã",
+   "rig": "res://assets/art/characters/besouro/costas"
+  },
+  "aurelia": {
+   "nome": "Aurélia",
+   "rig": "res://assets/art/characters/borboleta/costas"
+  },
+  "quina": {
+   "nome": "Quina",
+   "rig": "res://assets/art/characters/louva_deus/costas"
+  }
+ },
+ "inicio": "a",
+ "nos": {
+  "a": {
+   "quem": "narrador",
+   "fala": "O Devorador do Céu sobe em espiral, gritando, e some além das copas. Na clareira, só o silêncio — e uma chuva lenta de penugem.",
+   "ir": "b"
+  },
+  "b": {
+   "quem": "aurelia",
+   "fala": "Ele foi embora. Não para sempre, talvez... mas vai pensar duas vezes.",
+   "ir": "c"
+  },
+  "c": {
+   "quem": "taruma",
+   "fala": "Vamos contar à Anciã. A vila pode voltar a colher."
+  }
+ }
+}

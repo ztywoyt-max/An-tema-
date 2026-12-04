@@ -1,0 +1,58 @@
+{
+ "falantes": {
+  "taruma": {
+   "nome": "Tarumã",
+   "rig": "res://assets/art/characters/besouro/costas"
+  },
+  "aurelia": {
+   "nome": "Aurélia",
+   "rig": "res://assets/art/characters/borboleta/costas"
+  },
+  "quina": {
+   "nome": "Quina",
+   "rig": "res://assets/art/characters/louva_deus/costas"
+  }
+ },
+ "inicio": "a",
+ "inicios": [
+  {
+   "cond": "flag:vila_salva",
+   "no": "paz"
+  }
+ ],
+ "nos": {
+  "a": {
+   "quem": "",
+   "fala": "Desculpem, carga pesada. Sementes da última colheita — as que conseguimos salvar antes da sombra.",
+   "opcoes": [
+    {
+     "texto": "Precisa de ajuda?",
+     "ir": "ajuda"
+    },
+    {
+     "texto": "Viu alguma coisa na trilha?",
+     "ir": "trilha"
+    },
+    {
+     "texto": "Boa sorte com a carga.",
+     "ir": "fim"
+    }
+   ]
+  },
+  "ajuda": {
+   "quem": "",
+   "fala": "Ajuda? Uma formiga carrega cinquenta vezes o próprio peso! ...Mas obrigada. Ninguém nunca pergunta."
+  },
+  "trilha": {
+   "quem": "",
+   "fala": [
+    "Vi uma casca solta na raiz à esquerda da trilha. Atrás dela tem um oco — as velhas falam de um baú esquecido ali.",
+    "E dizem que, depois da poça de orvalho, só quem plana chega ao outro lado."
+   ]
+  },
+  "paz": {
+   "quem": "",
+   "fala": "A colheita recomeçou! Dá até para ouvir as cigarras de novo."
+  }
+ }
+}

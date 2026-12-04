@@ -1,0 +1,46 @@
+{
+ "falantes": {
+  "taruma": {
+   "nome": "Tarumã",
+   "rig": "res://assets/art/characters/besouro/costas"
+  },
+  "aurelia": {
+   "nome": "Aurélia",
+   "rig": "res://assets/art/characters/borboleta/costas"
+  },
+  "quina": {
+   "nome": "Quina",
+   "rig": "res://assets/art/characters/louva_deus/costas"
+  }
+ },
+ "inicio": "achada",
+ "inicios": [
+  {
+   "cond": "flag:pintinha_salva",
+   "no": "em_casa"
+  }
+ ],
+ "nos": {
+  "achada": {
+   "quem": "",
+   "fala": [
+    "Ah! Vocês não são a sombra, são? ...Ufa.",
+    "Eu me escondi aqui quando o céu escureceu, e aí o capim fechou e eu não sabia voltar. Minha mãe deve estar furiosa."
+   ],
+   "ir": "achada_b"
+  },
+  "achada_b": {
+   "quem": "aurelia",
+   "fala": "Ela está aflita, não furiosa. Vá para casa pelo caminho aberto, rente às raízes. Nós vigiamos daqui.",
+   "acao": [
+    "missao:iniciar:pintinha_sumiu",
+    "missao:etapa:pintinha_sumiu:1",
+    "flag:pintinha_salva"
+   ]
+  },
+  "em_casa": {
+   "quem": "",
+   "fala": "Quando eu crescer quero ter sete pintas e um chifre igual ao seu, Tarumã!"
+  }
+ }
+}

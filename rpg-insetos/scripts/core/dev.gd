@@ -4,6 +4,7 @@ extends Node
 ##   --capturar-em=<s1;s2;...>          salva quadros em instantes específicos
 ##   --sair-apos=<s>                    fecha o jogo depois de s segundos
 ##   --perfil=<0|1|2>                   força o perfil gráfico
+##   Outros --chave=valor ficam em `args` (ex.: --tour, --flags, --etapa, --sem-intro nas regiões).
 
 var capture_dir := ""
 var interval := 0.0
@@ -12,11 +13,15 @@ var quit_after := -1.0
 var _t := 0.0
 var _next := 0.0
 var _n := 0
+var args: Dictionary = {}
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--"):
+			var kv := a.substr(2).split("=", true, 1)
+			args[kv[0]] = kv[1] if kv.size() > 1 else "1"
 		if a.begins_with("--capturar="):
 			var parts := a.substr(11).split(",")
 			capture_dir = parts[0]
@@ -47,6 +52,10 @@ func _process(delta: float) -> void:
 			capture()
 	if quit_after > 0.0 and _t >= quit_after:
 		get_tree().quit()
+
+
+func arg(key: String, default: String = "") -> String:
+	return String(args.get(key, default))
 
 
 func capture(label: String = "") -> String:

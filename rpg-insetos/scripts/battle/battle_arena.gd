@@ -31,6 +31,7 @@ var rng := RandomNumberGenerator.new()
 
 func build(arena_id: StringName) -> void:
 	cfg = ARENAS.get(String(arena_id), ARENAS["trilha"])
+	RenderingServer.global_shader_parameter_set(&"prop_near_fade", 0.0)
 	rng.seed = int(cfg["seed"])
 	var e := Scenery.make_environment(self, cfg["atmo"], 50.0)
 	env = e["env"]

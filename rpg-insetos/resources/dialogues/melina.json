@@ -1,0 +1,122 @@
+{
+ "falantes": {
+  "taruma": {
+   "nome": "Tarumã",
+   "rig": "res://assets/art/characters/besouro/costas"
+  },
+  "aurelia": {
+   "nome": "Aurélia",
+   "rig": "res://assets/art/characters/borboleta/costas"
+  },
+  "quina": {
+   "nome": "Quina",
+   "rig": "res://assets/art/characters/louva_deus/costas"
+  }
+ },
+ "inicio": "primeira",
+ "inicios": [
+  {
+   "cond": "missao_feita:resina_para_melina",
+   "no": "amiga"
+  },
+  {
+   "cond": "missao:resina_para_melina==1",
+   "no": "entrega"
+  },
+  {
+   "cond": "missao:resina_para_melina==0",
+   "no": "lembrete"
+  }
+ ],
+ "nos": {
+  "primeira": {
+   "quem": "",
+   "fala": [
+    "Zzz... bem-vindos à banca da Melina! Néctar, seiva, âmbar quente — tudo pago em seiva cristalizada, nada de fiado.",
+    "Ah, e se forem para a trilha: preciso de resina fresca para selar a banca antes da chuva. Três gotas. Pago bem."
+   ],
+   "opcoes": [
+    {
+     "texto": "Trazemos a resina.",
+     "ir": "aceita",
+     "acao": [
+      "missao:iniciar:resina_para_melina"
+     ]
+    },
+    {
+     "texto": "Quero ver suas mercadorias.",
+     "acao": [
+      "loja:melina"
+     ],
+     "ir": "fim"
+    },
+    {
+     "texto": "Agora não.",
+     "ir": "fim"
+    }
+   ]
+  },
+  "aceita": {
+   "quem": "",
+   "fala": "Zzz! As gotas brilham como pequenas lanternas, ficam presas às raízes e às cascas. Não deixem a resina grudar nas antenas!"
+  },
+  "lembrete": {
+   "quem": "",
+   "fala": "Já tem {n:gota_resina} de 3 gotas de resina. Enquanto isso, quer comprar algo?",
+   "opcoes": [
+    {
+     "texto": "Quero ver suas mercadorias.",
+     "acao": [
+      "loja:melina"
+     ],
+     "ir": "fim"
+    },
+    {
+     "texto": "Volto depois.",
+     "ir": "fim"
+    }
+   ]
+  },
+  "entrega": {
+   "quem": "",
+   "fala": [
+    "Três gotas! E que cheiro... resina de raiz velha, a melhor.",
+    "Tome. Um anel de seda para as antenas: faz o ar parecer mais claro. E um pouco de seiva pelo trabalho."
+   ],
+   "acao": [
+    "item:tirar:gota_resina:3",
+    "missao:concluir:resina_para_melina"
+   ],
+   "opcoes": [
+    {
+     "texto": "Quero ver suas mercadorias.",
+     "acao": [
+      "loja:melina"
+     ],
+     "ir": "fim"
+    },
+    {
+     "texto": "Obrigado, Melina.",
+     "ir": "fim"
+    }
+   ]
+  },
+  "amiga": {
+   "quem": "",
+   "fala": "Zzz, meus fregueses favoritos! A banca está selada e o estoque, cheio. O que vai ser?",
+   "opcoes": [
+    {
+     "texto": "Quero ver suas mercadorias.",
+     "acao": [
+      "loja:melina"
+     ],
+     "ir": "fim"
+    },
+    {
+     "texto": "Só passando.",
+     "ir": "fim"
+    }
+   ]
+  }
+ }
+}

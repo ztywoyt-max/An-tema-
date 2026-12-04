@@ -1,0 +1,30 @@
+{
+ "inicio": "a",
+ "nos": {
+  "a": {
+   "quem": "narrador",
+   "fala": "O perfume da flor acalma as antenas. O néctar no fundo da corola ainda está morno.",
+   "opcoes": [
+    {
+     "texto": "Descansar (recupera vida e energia)",
+     "acao": [
+      "descansar"
+     ],
+     "ir": "fim"
+    },
+    {
+     "texto": "Descansar e salvar o jogo",
+     "acao": [
+      "descansar",
+      "salvar"
+     ],
+     "ir": "fim"
+    },
+    {
+     "texto": "Seguir viagem",
+     "ir": "fim"
+    }
+   ]
+  }
+ }
+}

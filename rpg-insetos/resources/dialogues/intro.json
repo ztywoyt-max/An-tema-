@@ -1,0 +1,49 @@
+{
+ "falantes": {
+  "taruma": {
+   "nome": "Tarumã",
+   "rig": "res://assets/art/characters/besouro/costas"
+  },
+  "aurelia": {
+   "nome": "Aurélia",
+   "rig": "res://assets/art/characters/borboleta/costas"
+  },
+  "quina": {
+   "nome": "Quina",
+   "rig": "res://assets/art/characters/louva_deus/costas"
+  },
+  "ancia": {
+   "nome": "Anciã Ébano",
+   "rig": "res://assets/art/npcs/ancia"
+  }
+ },
+ "inicio": "a",
+ "nos": {
+  "a": {
+   "quem": "narrador",
+   "fala": [
+    "Sob o toco de um carvalho caído, onde a luz chega em fatias de âmbar, vive a Vila do Toco.",
+    "Para quem tem seis patas, uma folha é um telhado, uma gota de orvalho é um lago — e o céu nunca foi uma ameaça.",
+    "Até três dias atrás. Ao meio-dia, uma sombra do tamanho do mundo passou sobre as casas. E duas operárias não voltaram da colheita."
+   ],
+   "ir": "b"
+  },
+  "b": {
+   "quem": "taruma",
+   "fala": "A vila inteira está falando baixo. A Anciã Ébano mandou nos chamar ao Salão do Toco.",
+   "ir": "c"
+  },
+  "c": {
+   "quem": "quina",
+   "fala": "Então vamos. Quanto antes soubermos o que caça aqui, antes eu decido onde cortar.",
+   "ir": "d"
+  },
+  "d": {
+   "quem": "aurelia",
+   "fala": "Calma, Quina. Primeiro, escutar. A casa-cogumelo fica a oeste da praça.",
+   "acao": [
+    "flag:intro_vista"
+   ]
+  }
+ }
+}

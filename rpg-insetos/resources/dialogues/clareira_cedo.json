@@ -1,0 +1,23 @@
+{
+ "falantes": {
+  "taruma": {
+   "nome": "Tarumã",
+   "rig": "res://assets/art/characters/besouro/costas"
+  },
+  "aurelia": {
+   "nome": "Aurélia",
+   "rig": "res://assets/art/characters/borboleta/costas"
+  },
+  "quina": {
+   "nome": "Quina",
+   "rig": "res://assets/art/characters/louva_deus/costas"
+  }
+ },
+ "inicio": "a",
+ "nos": {
+  "a": {
+   "quem": "quina",
+   "fala": "Penas enormes adiante, e o chão marcado por garras. Melhor entender o que enfrentamos antes de entrar. A Anciã precisa ver as penas."
+  }
+ }
+}
