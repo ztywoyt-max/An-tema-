@@ -76,6 +76,10 @@ func _ready() -> void:
 		_dev_tour()
 	else:
 		_after_ready()
+	if Dev.arg("pausa") != "":
+		_dev_pause_tour()
+	if Dev.arg("falar") != "":
+		_dev_talk(StringName(Dev.arg("falar")))
 
 
 ## Argumentos de desenvolvimento (capturas e testes automatizados):
@@ -114,6 +118,51 @@ func _dev_tour() -> void:
 		camera.snap()
 		_update_zone(false)
 		await get_tree().create_timer(dt).timeout
+
+
+## --falar=<id do NPC>: conversa com o NPC logo depois de carregar (capturas de diálogo).
+## As falas avançam sozinhas a cada --falar-intervalo segundos, escolhendo sempre a primeira opção.
+func _dev_talk(npc_id: StringName) -> void:
+	await get_tree().create_timer(float(Dev.arg("pausa-espera", "2"))).timeout
+	for it in get_tree().get_nodes_in_group(&"interagiveis"):
+		var npc = (it as Interactable).data.get("npc")
+		if npc and npc.npc_id == npc_id:
+			_dev_auto_advance()
+			interact(it)
+			return
+	push_warning("NPC não encontrado: %s" % npc_id)
+
+
+func _dev_auto_advance() -> void:
+	var dt := float(Dev.arg("falar-intervalo", "3"))
+	while is_inside_tree():
+		await get_tree().create_timer(dt).timeout
+		var ev := InputEventAction.new()
+		ev.action = &"confirmar"
+		ev.pressed = true
+		Input.parse_input_event(ev)
+		await get_tree().process_frame
+		var up := InputEventAction.new()
+		up.action = &"confirmar"
+		up.pressed = false
+		Input.parse_input_event(up)
+
+
+## --pausa=aba1,aba2,...: abre o menu de pausa e percorre as abas (capturas das telas de menu).
+func _dev_pause_tour() -> void:
+	await get_tree().create_timer(float(Dev.arg("pausa-espera", "3"))).timeout
+	open_pause()
+	await get_tree().process_frame
+	var pm: PauseMenu = null
+	for c in get_children():
+		if c is PauseMenu:
+			pm = c
+	if pm == null:
+		return
+	var dt := float(Dev.arg("tour-intervalo", "2"))
+	for tab in Dev.arg("pausa").split(",", false):
+		pm.dev_open(tab)
+		await get_tree().create_timer(dt, true, false, true).timeout
 
 
 ## Implementar nas regiões: cenário, área caminhável, NPCs, inimigos, zonas e gatilhos.
@@ -572,18 +621,23 @@ func _end_dialogue() -> void:
 	hud.refresh_objective()
 
 
+## Plano de conversa sobre o ombro do líder (a arte dos heróis é de costas e a dos NPCs, de frente):
+## herói no canto inferior esquerdo, interlocutor à esquerda do centro, livre das opções à direita.
 func _frame_conversation(at: Vector3) -> void:
 	var a := player.global_position
-	var mid := (a + at) * 0.5
-	var side := (at - a)
-	side.y = 0.0
-	if side.length() < 0.1:
-		side = camera.flat_right()
-	var perp := Vector3(-side.z, 0, side.x).normalized()
-	if perp.dot(camera.global_position - mid) < 0.0:
-		perp = -perp
-	var cam_pos := mid + perp * 3.6 + Vector3.UP * 1.5 - side.normalized() * 0.6
-	camera.focus(cam_pos, mid + Vector3.UP * 1.0, 0.8)
+	var dir := at - a
+	dir.y = 0.0
+	if dir.length() < 0.1:
+		dir = camera.flat_forward()
+	var dist := dir.length()
+	dir = dir.normalized()
+	var right := Vector3(-dir.z, 0, dir.x)   # direita de quem olha de a para at
+	var cam_pos := a - dir * 1.7 + right * 0.9 + Vector3.UP * 1.45
+	var look := at + Vector3.UP * 0.85 + right * clampf(dist * 0.22, 0.5, 1.2)
+	if walk and not walk.contains(Vector2(cam_pos.x, cam_pos.z), 1.5):
+		# sem espaço atrás do grupo: recua para o lado oposto
+		cam_pos = a - dir * 1.2 + right * 0.9 + Vector3.UP * 1.45
+	camera.focus(cam_pos, look, 0.8)
 
 
 func _handle_dialogue_out(out: Dictionary) -> void:

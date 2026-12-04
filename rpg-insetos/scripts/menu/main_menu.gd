@@ -55,9 +55,10 @@ func _process(delta: float) -> void:
 
 func _update_camera(_d: float) -> void:
 	var a := sin(_t * 0.07) * 0.22
-	var pos := Vector3(sin(a) * 6.2 + 1.6, 1.25 + sin(_t * 0.11) * 0.12, 6.8 + cos(a) * 0.4)
+	# heróis no terço direito do quadro, livres da coluna de opções à esquerda
+	var pos := Vector3(sin(a) * 3.6 + 0.2, 1.25 + sin(_t * 0.11) * 0.12, 6.8 + cos(a) * 0.4)
 	cam.global_position = pos
-	cam.look_at(Vector3(-0.8 + sin(_t * 0.05) * 0.6, 2.6, -14.0), Vector3.UP)
+	cam.look_at(Vector3(-3.7 + sin(_t * 0.05) * 0.5, 2.6, -14.0), Vector3.UP)
 
 
 func _bird_pass() -> void:
@@ -110,20 +111,20 @@ func _build_ui() -> void:
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(shade)
 	var col := VBoxContainer.new()
-	col.position = Vector2(84, 96)
+	col.position = Vector2(84, 60)
 	col.add_theme_constant_override("separation", 8)
 	root.add_child(col)
-	_title = UIKit.outline_label(UIKit.label("Sob a Relva", 86, "title", UIKit.AMBER_LIGHT), 12)
+	_title = UIKit.outline_label(UIKit.label("Sob a Relva", 76, "title", UIKit.AMBER_LIGHT), 12)
 	col.add_child(_title)
-	_sub = UIKit.outline_label(UIKit.label("onde uma folha é um telhado e o céu tem fome", 26, "italic", UIKit.INK), 6)
+	_sub = UIKit.outline_label(UIKit.label("onde uma folha é um telhado e o céu tem fome", 24, "italic", UIKit.INK), 6)
 	col.add_child(_sub)
 	var tag := UIKit.label("título provisório · fatia vertical 0.1 — Bosque Âmbar", 17, "text", UIKit.INK_DIM)
 	col.add_child(tag)
 	var sp := Control.new()
-	sp.custom_minimum_size = Vector2(0, 40)
+	sp.custom_minimum_size = Vector2(0, 26)
 	col.add_child(sp)
 	_buttons = VBoxContainer.new()
-	_buttons.add_theme_constant_override("separation", 10)
+	_buttons.add_theme_constant_override("separation", 8)
 	col.add_child(_buttons)
 	if SaveSystem.any_save():
 		_add_button("Continuar", _continue)
@@ -154,8 +155,8 @@ func _add_button(text: String, fn: Callable) -> void:
 	var b := Button.new()
 	b.text = text
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	UIKit.style_button(b, 28)
-	b.custom_minimum_size = Vector2(340, 58)
+	UIKit.style_button(b, 24)
+	b.custom_minimum_size = Vector2(320, 48)
 	b.pressed.connect(func():
 		AudioDirector.play_sfx(&"ui_confirmar", -4.0)
 		fn.call())
@@ -166,7 +167,7 @@ func _add_button(text: String, fn: Callable) -> void:
 func _continue() -> void:
 	var slot := SaveSystem.latest_slot()
 	if slot >= 0 and SaveSystem.load_game(slot):
-		_enter_world()
+		_ir_para_o_mundo()
 
 
 func _new_game() -> void:
@@ -179,17 +180,19 @@ func _new_game() -> void:
 		if not await c.answered:
 			return
 	GameState.new_game()
-	_enter_world()
+	_ir_para_o_mundo()
 
 
 func _load() -> void:
 	var p := SaveSlotsPanel.new()
 	p.mode = SaveSlotsPanel.Mode.CARREGAR
-	p.loaded.connect(func(_s): _enter_world())
+	p.loaded.connect(func(_s): _ir_para_o_mundo())
 	_ui.get_child(0).add_child(p)
 
 
-func _enter_world() -> void:
+## (Não se chama "_enter_world": o Godot 4.7 trata esse nome como método virtual de Node3D
+## e o chamaria sozinho ao entrar na árvore.)
+func _ir_para_o_mundo() -> void:
 	var scene: String = GameState.location.get("scene", "res://scenes/world/bosque_ambar.tscn")
 	if not ResourceLoader.exists(scene):
 		scene = "res://scenes/world/bosque_ambar.tscn"

@@ -104,6 +104,14 @@ func close() -> void:
 	queue_free()
 
 
+## Abre uma aba diretamente (ferramentas de captura/teste).
+func dev_open(id: String) -> void:
+	for c in _root.get_children():
+		if c is ModalPanel:
+			c.queue_free()
+	_open_page(id)
+
+
 func _open_page(id: String) -> void:
 	if id == "sair":
 		_confirm_quit()

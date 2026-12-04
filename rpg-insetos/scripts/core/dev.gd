@@ -35,6 +35,9 @@ func _ready() -> void:
 			quit_after = float(a.substr(12))
 		elif a.begins_with("--perfil="):
 			Settings.graphics_profile = int(a.substr(9))
+	# com instantes definidos, a captura periódica só vale se o intervalo for explícito
+	if not moments.is_empty() and not String(args.get("capturar", "")).contains(","):
+		interval = 0.0
 	if capture_dir != "":
 		DirAccess.make_dir_recursive_absolute(capture_dir)
 	set_process(capture_dir != "" or quit_after > 0.0)
