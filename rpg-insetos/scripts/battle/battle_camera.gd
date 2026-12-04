@@ -14,6 +14,8 @@ var _noise := FastNoiseLite.new()
 var _sway_t: float = 0.0
 ## Respiração sutil da câmera (sensação de câmera na mão).
 var sway: float = 0.012
+## Encontro com chefe: planos mais abertos e mirados mais alto.
+var boss_mode: bool = false
 
 
 func _ready() -> void:
@@ -74,20 +76,27 @@ func hitstop(duration: float = 0.06, scale: float = 0.05) -> void:
 # ------------------------------------------------------------------ planos prontos
 ## As posições são relativas à arena: grupo perto de z=0, inimigos em z negativo.
 func overview(d: float = 0.9) -> Tween:
-	return shot(Vector3(0.0, 2.2, 4.4), Vector3(0.0, 1.25, -5.0), d, 48.0)
+	if boss_mode:
+		return shot(Vector3(0.0, 2.3, 8.6), Vector3(0.0, 3.4, -8.0), d, 52.0)
+	return shot(Vector3(0.0, 2.8, 7.8), Vector3(0.0, 0.95, -4.5), d, 38.0)
 
 
+## Plano de comando: herói ativo no terço inferior, de costas, com os inimigos ao fundo.
+## Lente mais longa (câmera recuada) para comprimir a profundidade e equilibrar as escalas.
 func active_hero(h: Combatant, d: float = 0.55) -> Tween:
 	var p := h.home
-	return shot(p + Vector3(-p.x * 0.35 + 0.8, 1.45, 2.7), Vector3(p.x * 0.3, 1.05, -5.0), d, 46.0)
+	if boss_mode:
+		return shot(p + Vector3(-p.x * 0.4 + 1.5, 1.45, 4.6), Vector3(p.x * 0.2 - 0.4, 3.1, -9.0), d, 50.0)
+	return shot(p + Vector3(-p.x * 0.4 + 1.3, 1.95, 5.1), Vector3(p.x * 0.25 - 0.4, 0.95, -4.7), d, 37.0)
 
 
 func target_view(t: Combatant, from_hero: Combatant, d: float = 0.45) -> Tween:
 	var tp := t.view.global_position if t.view else t.home
 	var hp := from_hero.home if from_hero else Vector3.ZERO
 	var mid := hp.lerp(tp, 0.25)
-	var h := 2.4 if not t.is_boss() else 3.2
-	return shot(Vector3(mid.x * 0.6 + 0.6, h, hp.z + 3.4), tp + Vector3(0, 0.9 if not t.is_boss() else 3.0, 0), d, 42.0)
+	if t.is_boss():
+		return shot(Vector3(mid.x * 0.6 + 0.8, 2.4, hp.z + 4.6), tp + Vector3(0, 3.0, 0), d, 46.0)
+	return shot(Vector3(mid.x * 0.6 + 0.8, 2.3, hp.z + 4.8), tp + Vector3(0, 0.8, 0), d, 31.0)
 
 
 func skill_view(actor: Combatant, d: float = 0.5) -> Tween:
@@ -107,7 +116,7 @@ func enemy_attack(e: Combatant, target: Combatant, d: float = 0.6) -> Tween:
 	if e.is_boss():
 		return shot(Vector3(tp.x * 0.5 + 1.2, 1.4, tp.z + 4.2), ep + Vector3(0, 3.5, 0), d, 54.0)
 	var mid := ep.lerp(tp, 0.5)
-	return shot(Vector3(mid.x + 3.2, 1.8, mid.z + 3.6), mid + Vector3(0, 0.7, 0), d, 44.0)
+	return shot(Vector3(mid.x + 3.6, 2.0, mid.z + 4.6), mid + Vector3(0, 0.7, 0), d, 40.0)
 
 
 func boss_reveal(boss: Combatant) -> void:
@@ -121,4 +130,4 @@ func victory_view(heroes: Array, d: float = 1.2) -> Tween:
 	for h in heroes:
 		c += h.home
 	c /= maxf(1.0, heroes.size())
-	return shot(c + Vector3(0.6, 1.0, 3.6), c + Vector3(0, 1.1, -3.0), d, 44.0)
+	return shot(c + Vector3(0.7, 1.3, 4.8), c + Vector3(0, 1.0, -3.0), d, 38.0)

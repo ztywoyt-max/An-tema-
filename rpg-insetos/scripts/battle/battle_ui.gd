@@ -41,6 +41,7 @@ var vignette: ColorRect
 var objective_label: Label
 
 var _menu_active := false
+var _menu_anchor: Combatant
 var _target_mode := false
 var _targets: Array = []
 var _target_idx := 0
@@ -486,10 +487,16 @@ func _fill_status(row: HBoxContainer, c: Combatant) -> void:
 
 
 # ------------------------------------------------------------------ quadro a quadro
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null:
 		return
+	if _menu_active and menu_panel.visible and _menu_anchor:
+		# acompanha o movimento da câmera até o plano assentar
+		var goal := _menu_target(_menu_anchor)
+		menu_panel.position = menu_panel.position.lerp(goal, 1.0 - exp(-10.0 * delta))
+		if desc_panel.visible:
+			_place_desc()
 	for k in plates:
 		var d: Dictionary = plates[k]
 		var e: Combatant = d["c"]
@@ -502,6 +509,11 @@ func _process(_delta: float) -> void:
 		d["box"].visible = true
 		var p := cam.unproject_position(top)
 		d["box"].position = p - Vector2(d["box"].size.x * 0.5, d["box"].size.y)
+		# placas sob o menu de comandos ficam quase invisíveis (o painel é translúcido)
+		var r := Rect2(d["box"].position, d["box"].size)
+		var hidden := menu_panel.visible and r.intersects(menu_panel.get_rect()) \
+			or desc_panel.visible and r.intersects(desc_panel.get_rect())
+		d["box"].modulate.a = move_toward(d["box"].modulate.a, 0.08 if hidden else 1.0, delta * 6.0)
 	if _target_mode and not _targets.is_empty():
 		_place_cursor(cam)
 	for b in _hit_buttons:
@@ -608,17 +620,48 @@ func choose(title: String, items: Array, anchor: Combatant, allow_back: bool) ->
 
 
 func _position_menu(anchor: Combatant) -> void:
+	_menu_anchor = anchor
+	menu_panel.position = _menu_target(anchor)
+	_place_desc()
+
+
+## Posição do menu ao lado do personagem ativo (no lado com mais espaço), sem cobri-lo
+## e sem invadir a ordem de turnos (esquerda) nem os retratos do grupo (direita, embaixo).
+func _menu_target(anchor: Combatant) -> Vector2:
 	var cam := get_viewport().get_camera_3d()
 	var vp := root.size
+	var ms := menu_panel.size
 	var p := Vector2(vp.x * 0.3, vp.y * 0.45)
-	if cam and anchor and anchor.view:
-		p = cam.unproject_position(anchor.view.global_position + Vector3.UP * anchor.view.height_units() * 0.6)
-		p.x += 90.0
-		p.y -= menu_panel.size.y * 0.5 + 40.0
-	p.x = clampf(p.x, 90.0, vp.x - menu_panel.size.x - 300.0)
-	p.y = clampf(p.y, 120.0, vp.y - menu_panel.size.y - 20.0)
-	menu_panel.position = p
-	desc_panel.position = Vector2(p.x + menu_panel.size.x + 12.0, p.y)
+	if cam and anchor and anchor.view and not cam.is_position_behind(anchor.view.global_position):
+		var hp := cam.unproject_position(anchor.view.global_position + Vector3.UP * anchor.view.height_units() * 0.6)
+		if hp.x < vp.x * 0.55:
+			p.x = hp.x + 120.0
+		else:
+			p.x = hp.x - ms.x - 120.0
+		p.y = hp.y - ms.y * 0.5 - 40.0
+	var left_limit := turn_box.get_global_rect().end.x + 24.0 if turn_box else 140.0
+	p.x = clampf(p.x, left_limit, vp.x - ms.x - 20.0)
+	p.y = clampf(p.y, 110.0, vp.y - ms.y - 20.0)
+	if party_box:
+		var pr := party_box.get_global_rect().grow(12.0)
+		if Rect2(p, ms).intersects(pr):
+			p.x = minf(p.x, pr.position.x - ms.x)
+	return p
+
+
+func _place_desc() -> void:
+	var vp := root.size
+	var p := menu_panel.position
+	var ds := desc_panel.size
+	var x := p.x + menu_panel.size.x + 12.0
+	if x + ds.x > vp.x - 10.0 or (party_box and Rect2(Vector2(x, p.y), ds).intersects(party_box.get_global_rect())):
+		x = p.x - ds.x - 12.0
+	var left_limit := turn_box.get_global_rect().end.x + 12.0 if turn_box else 130.0
+	if x < left_limit:
+		# sem espaço dos lados: acima do menu
+		desc_panel.position = Vector2(p.x, maxf(10.0, p.y - ds.y - 10.0))
+	else:
+		desc_panel.position = Vector2(x, p.y)
 
 
 func _show_desc(d: Dictionary) -> void:
@@ -630,9 +673,7 @@ func _show_desc(d: Dictionary) -> void:
 	desc_label.text = txt
 	desc_panel.visible = true
 	desc_panel.reset_size()
-	var vp := root.size
-	if desc_panel.position.x + desc_panel.size.x > vp.x - 10:
-		desc_panel.position.x = menu_panel.position.x - desc_panel.size.x - 12.0
+	_place_desc()
 
 
 func _finish_menu(d: Dictionary) -> void:

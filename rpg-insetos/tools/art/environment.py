@@ -582,7 +582,7 @@ def flor_descanso(outdir, name, seed):
         repaint(L, allm * (1 - core), rng, brushes=(6, 3.5, 2), length=2.2, alpha=0.65)
         outline(L, OUT_ENV, 2.2)
         grain(L, rng, 0.035)
-    return prop(name, (W, H), (W * 0.5, H - 20), 170.0, seed, paint, outdir, sheen=0.4, emission=2.6,
+    return prop(name, (W, H), (W * 0.5, H - 20), 170.0, seed, paint, outdir, sheen=0.4, emission=1.3,
                 emission_color=[1.0, 0.8, 0.5], translucency=0.4)
 
 

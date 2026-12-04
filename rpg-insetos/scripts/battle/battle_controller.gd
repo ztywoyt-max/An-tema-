@@ -62,6 +62,7 @@ func _ready() -> void:
 	cam = BattleCamera.new()
 	cam.name = "Camera"
 	cam.fov = 50.0
+	cam.boss_mode = encounter != null and encounter.chefe
 	add_child(cam)
 	cam.current = true
 	cam.overview(0.0)
